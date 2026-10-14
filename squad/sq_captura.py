@@ -65,7 +65,9 @@ def capturar(p, base_dir="."):
     altura_max = int(p.get("altura_max", 9000))
     arquivos, dados, avisos = {}, {}, []
     with sync_playwright() as pw:
-        nav = pw.chromium.launch(args=["--no-sandbox"])
+        from sq_common import config
+        exe = config().get("chromium")  # navegador ja instalado (opcional), ex.: Chrome do sistema
+        nav = pw.chromium.launch(args=["--no-sandbox"], **({"executable_path": exe} if exe else {}))
         perfis = [("celular", {"viewport": {"width": 390, "height": 844}, "device_scale_factor": 3,
                                "is_mobile": True, "has_touch": True,
                                "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "

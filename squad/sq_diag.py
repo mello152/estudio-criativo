@@ -23,7 +23,8 @@ def diagnostico():
         try:
             from playwright.sync_api import sync_playwright
             with sync_playwright() as pw:
-                pw.chromium.launch(args=["--no-sandbox"]).close()
+                exe = cfg.get("chromium")
+                pw.chromium.launch(args=["--no-sandbox"], **({"executable_path": exe} if exe else {})).close()
             r["chromium"] = "ok"
         except Exception as e:
             r["chromium"] = f"FALTA ({str(e)[:160]}) - so precisa para capturar sites"

@@ -89,4 +89,5 @@ No Gemini CLI você também pode chamar um agente direto: `@pesquisador`, `@reda
 - **"python não encontrado" / comando falhou:** peça "rode o diagnostico". Ele diz o que falta (ffmpeg só é preciso para reels; Chromium só para capturar sites).
 - **O Claude Code pede permissão a cada comando:** `.claude/settings.json` já libera o motor e a pesquisa; aceite "sempre permitir" para o resto.
 - **No Gemini CLI os subagentes não aparecem:** atualize o Gemini CLI. Sem subagentes, o Gemini faz cada papel em sequência, lendo `.gemini/agents/`.
+- **Captura de site falha com "Executable doesn't exist":** aponte para um Chrome/Chromium já instalado em `squad/config.json`: `"chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe"`.
 - **Foto colada na conversa não entrou na peça:** o motor só usa arquivos em disco. Salve em `entrada/fotos/`.
