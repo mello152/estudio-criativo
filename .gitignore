@@ -1,0 +1,8 @@
+.env
+squad/config.json
+__pycache__/
+*.pyc
+# conteudo gerado e fotos dos clientes ficam fora do git (comente se quiser versionar)
+clientes/*/conteudo/
+clientes/*/entrada/
+!clientes/_modelo/**

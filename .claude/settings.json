@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python squad/squad.py:*)",
+      "Bash(python3 squad/squad.py:*)",
+      "Bash(py squad/squad.py:*)",
+      "Bash(py -3 squad/squad.py:*)",
+      "WebSearch",
+      "WebFetch",
+      "Read(./**)",
+      "Edit(./clientes/**)",
+      "Write(./clientes/**)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  }
+}

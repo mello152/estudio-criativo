@@ -1,0 +1,132 @@
+# Repertório criativo da squad
+
+Biblioteca de formatos, ganchos e estruturas que funcionam hoje nas redes. Serve para **escolher com critério**, não para copiar. Toda escolha precisa caber no objetivo do briefing e passar no teste da troca de logo.
+
+> Atualizado em 2026-10. Plataformas mudam rápido: o @pesquisador confere tendências atuais antes de peças importantes. O que está marcado como **hipótese** veio de blogs de mercado e de falas públicas de executivos das plataformas, não de documentação oficial. Teste com os números do próprio perfil.
+
+---
+
+## 1. O que as plataformas parecem premiar agora (hipóteses a testar)
+
+| Sinal | O que fazer |
+|---|---|
+| **Envios por alcance** (gente mandando por DM/WhatsApp). Apontado como o sinal mais forte para chegar a quem não segue. | Faça peças que alguém manda para um amigo: "manda pra quem vai comprar carro", comparativos úteis, opiniões com que a pessoa se identifica. |
+| **Tempo de visualização / retenção** (reels) e **swipes até o fim** (carrossel). | Gancho nos 2 primeiros segundos; carrossel com promessa na capa e recompensa no último slide; barra de progresso (`"progresso": true`). |
+| **Salvamentos** | Checklist, passo a passo, comparativo, "guia para levar na visita". |
+| **Originalidade**: contas que só repostam conteúdo alheio perdem distribuição (o Instagram estendeu essa regra para fotos e carrosséis em 2026). | Nunca reposte nem recrie igual. Use referência para entender a **estrutura**, e faça com prova, fotos e voz da marca. |
+| **Busca dentro do app** (Instagram e TikTok funcionam como buscador). | Palavra-chave na 1ª linha da legenda e no texto da capa ("seminovo com laudo em Campinas"). |
+
+Feed e Stories são distribuídos mais para quem já segue; Reels e Explorar, para quem não segue. Por isso: reels para **atrair**, carrossel para **nutrir e ser salvo**, stories/status para **converter e conversar**.
+
+---
+
+## 2. Formatos de carrossel que estão funcionando
+
+Cada linha diz qual tipo de slide do motor usar (veja `REFERENCIA.md`).
+
+| Formato | Quando usar | Estrutura | Tipos do motor |
+|---|---|---|---|
+| **Print de post (estilo X/Threads)** | opinião, bastidor, lição aprendida; parece conversa, não anúncio | 1 frase forte por slide, fundo liso | `tweet` (estilo `claro` ou `escuro`, `decoracao: "nenhuma"`) |
+| **Editorial / revista** | autoridade, análise, "o que ninguém te conta" | chamada + título gigante + 1 linha | `manchete` + `decoracao: "editorial"` |
+| **Lista salvável** | dicas, erros comuns, ferramentas | capa-promessa → 1 item por slide → resumo → CTA "salva" | `capa`, `manchete` com `numero`, `checklist` |
+| **Mito x verdade / errado x certo** | quebrar objeção, educar | capa provocativa → pares → conclusão | `comparativo` |
+| **Antes e depois real** | serviço, reforma, estética, organização | resultado primeiro, depois o processo | `capa` com foto, `grade`, `imagem` (só fotos **reais**) |
+| **Passo a passo / tutorial** | ensinar a fazer | promessa → passos numerados → resultado → CTA | `manchete` com `numero`, `lista` |
+| **Bastidor / dia na loja** | humanizar, confiança | fotos reais com legenda curta | `foto_texto`, `grade` |
+| **Case / prova** | converter, B2B | problema → o que foi feito → resultado com fonte | `texto`, `numero` (com `fonte_dado`), `citacao` real |
+| **Carrossel contínuo** | lançamento, coleção, linha do tempo | formas atravessam a divisa entre slides e "puxam" o swipe | `decoracao: "continua"` |
+| **Caderno / anotação** | dica rápida, tom de professor próximo | fundo quadriculado, texto direto | `decoracao: "caderno"` |
+| **Foto com legenda nativa (modo foto do TikTok)** | produto, ambiente, bastidor | foto cheia + texto em caixa branca ou contorno | `foto_texto`, formato `retrato` (3:4) ou `story` |
+
+Regras que valem para todos:
+- **Capa** = gancho + promessa clara + indicação de que tem mais ("arraste", número de itens). Ela precisa funcionar sozinha no feed.
+- **De 6 a 10 slides** costuma bastar. Mais que isso só para guia completo.
+- **Um slide, uma ideia.** Texto de tela curto; o detalhe vai na legenda.
+- **Último slide**: recompensa (resumo, bônus) + **um** CTA.
+- O slide 2 decide se a pessoa continua: entregue algo concreto já nele.
+- Na grade do perfil o Instagram mostra 3:4. Capa em 4:5 é cortada nas pontas: mantenha o essencial no centro, ou use o formato `retrato`.
+
+---
+
+## 3. Banco de ganchos (estruturas, não frases prontas)
+
+Adapte ao nicho e à prova real da marca. Nunca prometa o que o conteúdo não entrega.
+
+| Ângulo | Estrutura | Exemplo (loja de seminovos) |
+|---|---|---|
+| Erro comum | "O erro que [público] comete ao [ação]" | "O erro que quase todo mundo comete ao comprar seminovo" |
+| Contraste | "[Coisa A] parece [X]. Na verdade é [Y]." | "Carro barato parece economia. Na conta, sai caro." |
+| Número específico | "[N] [coisas] que [resultado]" | "5 sinais de que o carro já foi batido" |
+| Pergunta de identificação | "Você também [situação real]?" | "Você também tem medo de comprar carro de leilão sem saber?" |
+| Bastidor | "O que acontece [lugar] antes de [momento]" | "O que a gente confere antes de um carro entrar no pátio" |
+| Opinião forte | "Impopular, mas: [opinião]" | "Impopular, mas: test drive de 5 minutos não serve pra nada" |
+| Prova primeiro | "[Resultado real]. Foi assim:" | "Laudo reprovou 3 carros esta semana. Mostro por quê." |
+| Lista para salvar | "Salva pra [momento de uso]" | "Salva pra levar na próxima visita a uma loja" |
+| Para quem é | "Se você [situação], isso é pra você" | "Se você vai trocar de carro este ano, para tudo" |
+| Curiosidade honesta | "Ninguém fala sobre [detalhe]" | "Ninguém te mostra os parafusos do capô. Deveria." |
+
+Para reels, o gancho é **visual + texto + fala** ao mesmo tempo, nos 2 primeiros segundos. Texto de tela até ~8 palavras.
+
+---
+
+## 4. Stories e Status do WhatsApp
+
+**Stories (Instagram/Facebook)** — sequência de 3 a 6 telas:
+1. Gancho (pergunta ou novidade) → 2. contexto ou bastidor (foto real, `foto_texto`) → 3. prova → 4. interação (`pergunta` com enquete, caixa de perguntas ou quiz) → 5. CTA com link ou "responde aqui".
+
+**Status do WhatsApp** — quem vê já tem o seu número, então é o canal mais quente:
+- 1 a 4 status por dia, cada um com **uma** mensagem.
+- Funciona: novidade do dia ("chegou hoje"), bastidor, oferta com condição clara, prova (entrega, cliente autorizado), pergunta direta ("qual você prefere? responde aqui").
+- Vídeo de até 60 s (o motor gera 15–30 s, abaixo de 16 MB); imagem 9:16 (`formato: "status"`).
+- Texto grande, poucas palavras, CTA "me chama aqui" ou "responde com QUERO".
+- Use `frase_impacto` (só texto) ou `fotos` (só fotos) quando não houver material elaborado.
+
+---
+
+## 5. TikTok
+
+- Tom nativo: parece feito no celular, não anúncio. Prefira foto ou vídeo real com texto em caixa (`foto_texto`, `estilo_texto: "caixa"`).
+- **Modo foto (carrossel)**: 3:4 (`retrato`) ou 9:16; 4 a 8 fotos; texto curto em cada uma; música em alta escolhida **no app** (o motor não usa música com direito autoral).
+- Legenda de 1 ou 2 linhas em tom falado + 3 a 5 hashtags de nicho; palavra-chave pesquisável.
+- Área segura: nada importante no topo (~130 px), na base (~480 px) e na lateral direita (~140 px). O motor já respeita isso no 9:16.
+
+---
+
+## 6. Reels / Shorts
+
+| Receita do motor | Use quando |
+|---|---|
+| `fotos` | o cliente só mandou fotos |
+| `frase_impacto` | não há foto nem captura: opinião, mito x verdade, status do WhatsApp |
+| `passo_a_passo` | tutorial curto |
+| `numeros` | há dado **real** para mostrar |
+| `produto` / `catalogo` | produto com preço e condição claros |
+| `vitrine_site` / `lancamento_app` | site, sistema, app |
+
+Estrutura: gancho (0–2 s) → desenvolvimento rápido → **drop** (o momento mais forte) → CTA. Legenda embutida, porque muita gente assiste sem som.
+
+---
+
+## 7. Do pedido mínimo à peça pronta
+
+| O usuário mandou | A squad faz |
+|---|---|
+| **Só umas palavras** ("carrossel sobre laudo") | assume objetivo e público a partir do `BRIEFING.md`, declara as suposições no topo, escolhe o formato da seção 2 e entrega pronto. Pergunta só se faltar o que vende. |
+| **Só fotos** | `fotos` → olha a folha de contato → escolhe capa e ordem → escreve texto curto → renderiza carrossel + story/status + reel `fotos` a partir de `rascunhos.json`. |
+| **Um link de site ou repositório** | `/vitrine` |
+| **Prints de referência** (posts que você gostou) | `fotos` com `"referencia": true` → ficha de estilo do @diretor-de-arte → a squad cria no mesmo nível, com a cara da marca, sem copiar. |
+| **"Faz o conteúdo de hoje"** | `/diario` |
+| **"Quero algo diferente"** | @pesquisador busca referências atuais do nicho e a squad propõe 2 formatos que a marca ainda não usou. |
+
+---
+
+## 8. Referências abertas (GitHub) que inspiraram o motor
+
+Estudadas para trazer boas ideias, não para copiar código:
+- **FranciscoMoretti/carousel-generator**: editor de carrossel para LinkedIn (Next.js) com temas, exportação em PDF. Ideia trazida: carrossel em PDF e temas consistentes.
+- **NaufalRizqullah/tiktok-carousel-generator** (Python/Pillow): estilos de texto sobre foto (caixa, contorno, sombra) e posicionamento do texto evitando a parte "ocupada" da imagem. Ideia trazida: `foto_texto` e a sugestão de `texto_cabe_em` do `fotos`.
+- **coreyhaines31/marketingskills**: biblioteca grande de skills de marketing (copy, psicologia, social, criativo de anúncio). Ideia trazida: separar estratégia, copy e crítica em papéis.
+- **social-media-skills/skills**: skills por formato (hook-writer, carousel-writer, story-writer, trend-jacking, viral-reverse-engineering). Ideia trazida: o @pesquisador e o método de "engenharia reversa" de referências.
+- **Vincentwei1021/video-shotcraft**: receitas de planos e movimento para vídeo de produto. Ideia trazida: pensar o reel em receitas de cena.
+
+Pesquisa de mercado consultada (blogs, tratar como hipótese): Metricool, TrueFuture Media, eclincher, SocialPilot, Canva Design Trends 2026.

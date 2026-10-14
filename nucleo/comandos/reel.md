@@ -1,0 +1,7 @@
+---
+description: Cria um reels/TikTok/Status sobre um tema, seguindo o guia de motion graphics
+---
+
+Crie um reels 9:16 de 15 a 30 s sobre: {{pedido}}
+
+Siga o fluxo da squad. O @diretor-de-arte escolhe a receita (ou as cenas) e o drop, o @produtor faz primeiro a prévia com `quadros` e depois o render completo, e o @critico revisa a folha de contato. Use um `seed` e uma receita diferentes dos últimos registrados no `historico`. Entregue o MP4, a folha de contato, os portões e as legendas por plataforma.

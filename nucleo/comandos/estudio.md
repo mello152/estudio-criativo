@@ -1,0 +1,12 @@
+---
+description: Ponto de partida - manda fotos, referencias, links ou um pedido curto e a squad pergunta se voce quer pacote diario, semanal ou uma peca
+argument-hint: "[pedido, links ou caminho das fotos - pode ficar vazio]"
+---
+
+Pedido do usuário (pode estar vazio, ser só um link, só fotos ou poucas palavras): {{pedido}}
+
+Siga exatamente o **"Começo de todo trabalho"** do estúdio:
+1. Cliente (`clientes`; crie com `novo_cliente` se não houver).
+2. `estado` do cliente + o que veio na mensagem (imagens coladas, links). Classifique cada imagem como **foto da marca** ou **referência**.
+3. Pergunte o **pacote** (Diário · Semanal · Só uma peça) e as **peças** (Imagem/post · Carrossel · Reels/TikTok · Story · Status do WhatsApp), junto com no máximo 3 perguntas de briefing se ele estiver vazio. Espere a resposta.
+4. Com a resposta, rode o fluxo da squad e entregue: Ficha estratégica, arquivos por plataforma (com as folhas de contato), legendas prontas, horário sugerido, o que medir e pendências.
