@@ -713,7 +713,9 @@ def s_foto_texto(c, img, s):
         sp.paste(rec, (0, 0), sp.getchannel("A"))
         livre = (c.B - c.T) - alt_f
         # texto acima (topo) ou abaixo (base/centro) da foto
-        y_foto = c.T + livre * (0.62 if pos == "topo" else 0.18)
+        # com etiqueta ou subtitulo, o texto precisa de mais altura: a foto desce
+        extra = s.get("etiqueta") or s.get("texto")
+        y_foto = c.T + livre * ((0.85 if extra else 0.62) if pos == "topo" else 0.18)
         sh, pad = sombra((larg, alt_f), int(34 * c.u), deslocamento=18, desfoque=30, opacidade=120)
         colar(img, sh, (c.W - larg) / 2 - pad, y_foto - pad)
         colar(img, sp, (c.W - larg) / 2, y_foto)
@@ -732,6 +734,13 @@ def s_foto_texto(c, img, s):
             a = int(110 * (1 - abs(i / g.height - 0.5) * 2) ** 0.8)
             gd.line((0, i, c.W, i), fill=(0, 0, 0, a))
         colar(img, g, 0, y - 80 * c.u)
+    if s.get("etiqueta"):
+        # etiqueta (ex.: OPORTUNIDADE) centralizada acima do titulo
+        f_et = fonte(c.fm, 28 * c.u)
+        w_et = f_et.getlength(s["etiqueta"]) + 44 * c.u
+        etiqueta(c, img, (c.W - w_et) / 2, y, s["etiqueta"])
+        y += 80 * c.u
+        alt -= 80 * c.u
     if encaixe == "inteira" and s.get("texto"):
         alt_t = alt * 0.66
         _texto_estilizado(c, img, s.get("titulo", ""), (c.L, y, c.R - c.L, alt_t), s.get("tamanho", 78) * c.u, estilo)

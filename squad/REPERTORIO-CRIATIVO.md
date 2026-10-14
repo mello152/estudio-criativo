@@ -69,6 +69,20 @@ Para reels, o gancho é **visual + texto + fala** ao mesmo tempo, nos 2 primeiro
 
 ---
 
+## 3.1 Anúncio de produto ou oferta (carro, imóvel, item à venda)
+
+Fórmula que funciona (pesquisa em guias de venda de seminovos e de vendedores particulares):
+
+**[ETIQUETA com motivo] + [o que é + destaque concreto] + [benefício para quem compra] + [CTA claro]**
+
+- **Título = o que é + por que vale olhar.** "Fastback *automático* direto com o dono" > "Tô vendendo meu carro". Modelo, versão, ano, km e o diferencial mais forte vêm primeiro.
+- **"Oportunidade" sempre com o motivo**: sem margem de loja, abaixo da tabela FIPE (só se for verdade), único dono, km baixo, revisões em dia. Sem motivo, vira clichê.
+- **Recurso → benefício**: "câmbio automático" → "trânsito sem estresse"; "porta-malas grande" → "cabe a bagagem da família".
+- **Preço**: se o dono não quer mostrar, o CTA transforma isso em conversa ("Quer ano, km e valor? Me chama").
+- **WhatsApp é o canal do envio**: "Conhece alguém procurando SUV automático? Encaminha este status" faz o anúncio chegar a quem não está nos seus contatos.
+- **Proibido** (fraco ou hype vazio): "Tô vendendo meu...", "Vendo carro", "Imperdível", "Venha conferir", "Carro top", "Zero detalhes" (sem prova), "Único no Brasil", caixa alta gritando, número inventado.
+- **Só o que a foto ou o dono confirma.** Item que não aparece na foto e não foi informado (LED, teto solar, revisões) não entra.
+
 ## 4. Stories e Status do WhatsApp
 
 **Stories (Instagram/Facebook)** — sequência de 3 a 6 telas:

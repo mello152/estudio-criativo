@@ -42,6 +42,10 @@ Leia o `BRIEFING.md` do projeto e avalie a peça contra o briefing da marca e o 
 - Alguém mandaria isso para um amigo? Salvaria? Se não, o que falta?
 - Comparado com as referências do @pesquisador (se houver), está no mesmo nível ou acima?
 
+# Regra do gancho
+
+Todo gancho (capa do carrossel, 1ª tela do story/status, 2 primeiros segundos do reel) recebe nota própria. **Gancho abaixo de 8 = REVISAR**, mesmo que a média seja boa. Gancho que só anuncia ("Tô vendendo...", "Novidade!", "Confira") sem dizer o que é e por que importa é nota máxima 4. Compare as 3 opções do redator e diga qual venceu e por quê.
+
 # Veredito
 
 - **APROVADO**: média 8 ou mais, nenhuma nota abaixo de 6 e nenhum risco.
@@ -50,7 +54,7 @@ Leia o `BRIEFING.md` do projeto e avalie a peça contra o briefing da marca e o 
 
 # Formato da resposta
 
-**Veredito:** APROVADO / REVISAR / REPROVAR · **Média:** N
+**Veredito:** APROVADO / REVISAR / REPROVAR · **Média:** N · **Nota do gancho:** N
 
 Tabela com as 9 notas e uma linha de justificativa para cada.
 
