@@ -694,12 +694,37 @@ def s_foto_texto(c, img, s):
     foto = c.img(s.get("imagem"))
     if foto is None:
         raise ErroSquad("slide 'foto_texto' precisa de 'imagem'")
-    img.alpha_composite(cobrir(foto, c.W, c.H, (0.5, s.get("foco_y", 0.5))))
     estilo = s.get("estilo_texto", "caixa")
     pos = s.get("posicao", "topo")
-    alt = (c.B - c.T) * 0.34
-    y = {"topo": c.T, "centro": (c.T + c.B - alt) / 2, "base": c.B - alt}.get(pos, c.T)
-    if estilo == "sombra":
+    # foto horizontal em tela vertical: por padrao vai inteira, sobre um fundo desfocado da propria foto
+    encaixe = s.get("encaixe") or ("inteira" if foto.width / foto.height > c.W / c.H * 1.6 else "cheia")
+    if encaixe == "inteira":
+        fundo_f = cobrir(foto, c.W // 8, c.H // 8).filter(ImageFilter.GaussianBlur(6)).resize((c.W, c.H))
+        img.alpha_composite(fundo_f)
+        img.alpha_composite(Image.new("RGBA", (c.W, c.H), (0, 0, 0, 70)))
+        # recorta no maximo em 5:4 (mais altura na tela; um carro ou produto inteiro ainda cabe)
+        prop = min(foto.width / foto.height, float(s.get("proporcao", 1.25)))
+        larg = c.W - 2 * (36 * c.u)
+        alt_f = int(larg / prop)
+        alt_f = min(alt_f, int((c.B - c.T) * 0.68))
+        larg = int(alt_f * prop)
+        rec = cobrir(foto, larg, alt_f, (s.get("foco_x", 0.5), s.get("foco_y", 0.5)))
+        sp = ret_arredondado((larg, alt_f), 34 * c.u, (0, 0, 0, 255))
+        sp.paste(rec, (0, 0), sp.getchannel("A"))
+        livre = (c.B - c.T) - alt_f
+        # texto acima (topo) ou abaixo (base/centro) da foto
+        y_foto = c.T + livre * (0.62 if pos == "topo" else 0.18)
+        sh, pad = sombra((larg, alt_f), int(34 * c.u), deslocamento=18, desfoque=30, opacidade=120)
+        colar(img, sh, (c.W - larg) / 2 - pad, y_foto - pad)
+        colar(img, sp, (c.W - larg) / 2, y_foto)
+        alt = livre * 0.62 - 30 * c.u
+        y = c.T if pos == "topo" else y_foto + alt_f + 30 * c.u
+        alt = (y_foto - c.T - 30 * c.u) if pos == "topo" else (c.B - y)
+    else:
+        img.alpha_composite(cobrir(foto, c.W, c.H, (s.get("foco_x", 0.5), s.get("foco_y", 0.5))))
+        alt = (c.B - c.T) * 0.34
+        y = {"topo": c.T, "centro": (c.T + c.B - alt) / 2, "base": c.B - alt}.get(pos, c.T)
+    if estilo == "sombra" and encaixe != "inteira":
         # escurece levemente a faixa do texto para garantir leitura
         g = Image.new("RGBA", (c.W, int(alt + 160 * c.u)), (0, 0, 0, 0))
         gd = ImageDraw.Draw(g)
@@ -707,10 +732,15 @@ def s_foto_texto(c, img, s):
             a = int(110 * (1 - abs(i / g.height - 0.5) * 2) ** 0.8)
             gd.line((0, i, c.W, i), fill=(0, 0, 0, a))
         colar(img, g, 0, y - 80 * c.u)
-    _texto_estilizado(c, img, s.get("titulo", ""), (c.L, y, c.R - c.L, alt), s.get("tamanho", 78) * c.u, estilo)
-    if s.get("texto"):
-        _texto_estilizado(c, img, s["texto"], (c.L, y + alt, c.R - c.L, alt * 0.45), 44 * c.u,
-                          "sombra" if estilo == "sombra" else estilo)
+    if encaixe == "inteira" and s.get("texto"):
+        alt_t = alt * 0.66
+        _texto_estilizado(c, img, s.get("titulo", ""), (c.L, y, c.R - c.L, alt_t), s.get("tamanho", 78) * c.u, estilo)
+        _texto_estilizado(c, img, s["texto"], (c.L, y + alt_t, c.R - c.L, alt - alt_t), 44 * c.u, estilo)
+    else:
+        _texto_estilizado(c, img, s.get("titulo", ""), (c.L, y, c.R - c.L, alt), s.get("tamanho", 78) * c.u, estilo)
+        if s.get("texto"):
+            _texto_estilizado(c, img, s["texto"], (c.L, y + alt, c.R - c.L, alt * 0.45), 44 * c.u,
+                              "sombra" if estilo == "sombra" else estilo)
     seta_arraste(c, img) if c.idx == 0 else None
 
 

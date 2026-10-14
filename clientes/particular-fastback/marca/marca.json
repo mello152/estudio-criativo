@@ -1,0 +1,20 @@
+{
+  "nome": "Fastback à venda",
+  "handle": "",
+  "site": "",
+  "contato": "",
+  "logo": "marca/logo.png",
+  "cores": {
+    "fundo": "#111317",
+    "superficie": "#1C1F26",
+    "texto": "#F5F5F2",
+    "texto_suave": "#AEB3BD",
+    "destaque": "#E8443A",
+    "destaque_texto": "#FFFFFF",
+    "claro": "#F4F2EE",
+    "claro_texto": "#14161A"
+  },
+  "fonte_titulo": "Poppins-Bold",
+  "fonte_media": "Poppins-Medium",
+  "fonte_texto": "Poppins-Regular"
+}

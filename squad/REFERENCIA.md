@@ -128,6 +128,7 @@ Regras práticas:
 - `checklist`: lista com caixas marcadas (`"marcados": false` para caixas vazias, estilo "confira você").
 - `grade`: colagem de 2 a 4 fotos reais.
 - `foto_texto`: foto cheia com texto nativo de app. `estilo_texto`: `caixa` (caixa branca por linha), `contorno` (texto branco com contorno) ou `sombra`. `posicao`: `topo`, `centro` ou `base` (use o `texto_cabe_em` do `fotos`).
+- `foto_texto` com foto horizontal em 9:16: por padrão a foto vai **inteira** (recortada no máximo em 5:4) sobre um fundo desfocado dela mesma, para não cortar o produto. Force com `"encaixe": "inteira"` ou `"cheia"`; ajuste o recorte com `foco_x`/`foco_y` (0 a 1) e `proporcao`.
 - `pergunta`: story/status de interação com espaço reservado para o sticker do app. O retorno traz em `dicas` a área onde colocar o sticker.
 
 ### Opções do carrossel
