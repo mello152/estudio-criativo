@@ -5,4 +5,5 @@ __pycache__/
 # conteudo gerado e fotos dos clientes ficam fora do git (comente se quiser versionar)
 clientes/*/conteudo/
 clientes/*/entrada/
+clientes/*/fontes/
 !clientes/_modelo/**
