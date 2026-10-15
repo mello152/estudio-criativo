@@ -21,8 +21,18 @@ import unicodedata
 
 from sq_common import AQUI, ErroSquad
 
-RAIZ = os.path.dirname(AQUI)
+# ESTUDIO_DIR: pasta de trabalho gravavel (usada quando o motor roda de dentro de uma Skill somente-leitura)
+RAIZ = os.path.abspath(os.environ.get("ESTUDIO_DIR") or os.path.dirname(AQUI))
 CLIENTES = os.path.join(RAIZ, "clientes")
+
+
+def _modelo():
+    """Modelo de cliente: o do estudio, ou o que vem junto do motor (Skill)."""
+    for cand in (os.path.join(CLIENTES, "_modelo"), os.path.join(AQUI, "modelo-cliente"),
+                 os.path.join(os.path.dirname(AQUI), "clientes", "_modelo")):
+        if os.path.isdir(cand):
+            return cand
+    raise ErroSquad("modelo de cliente nao encontrado (clientes/_modelo)")
 IMAGENS = (".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif")
 VIDEOS = (".mp4", ".mov", ".m4v", ".webm")
 
@@ -54,7 +64,8 @@ def novo_cliente(p, base_dir=None):
     destino = os.path.join(CLIENTES, slug)
     if os.path.exists(destino):
         raise ErroSquad(f"o cliente ja existe: clientes/{slug}")
-    shutil.copytree(os.path.join(CLIENTES, "_modelo"), destino)
+    os.makedirs(CLIENTES, exist_ok=True)
+    shutil.copytree(_modelo(), destino)
     mj = os.path.join(destino, "marca", "marca.json")
     with open(mj, encoding="utf-8") as f:
         marca = json.load(f)

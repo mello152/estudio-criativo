@@ -7,3 +7,4 @@ clientes/*/conteudo/
 clientes/*/entrada/
 clientes/*/fontes/
 !clientes/_modelo/**
+dist/

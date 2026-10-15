@@ -81,6 +81,8 @@ def config():
     if os.path.exists(p):
         with open(p, encoding="utf-8") as f:
             cfg.update(json.load(f))
+    if os.environ.get("ESTUDIO_DIR"):
+        _ler_env(os.path.join(os.environ["ESTUDIO_DIR"], ".env"))
     _ler_env(os.path.join(os.path.dirname(AQUI), ".env"))
     cfg["gemini_key"] = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or cfg.get("gemini_key")
     cfg["base_url"] = os.environ.get("IMAGEM_BASE_URL") or os.environ.get("NINEROUTER_URL") or cfg.get("base_url")

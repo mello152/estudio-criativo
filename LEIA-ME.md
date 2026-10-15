@@ -8,7 +8,14 @@ Funciona em três lugares:
 |---|---|---|
 | **Claude Code** | tudo: squad com 5 subagentes + motor que renderiza PNG, PDF e MP4 | abra esta pasta e digite `/estudio` |
 | **Gemini CLI** | tudo, igual ao Claude Code | abra esta pasta e digite `/estudio` |
+| **Claude chat / Cowork** | tudo, com o motor rodando no ambiente do Claude (Skill) | envie `dist/estudio-criativo.zip` em Skills (gere com `python empacotar_skill.py`) |
 | **App do Gemini** (navegador/celular) | estratégia, textos, crítica e imagens geradas pelo próprio Gemini (sem o motor) | crie um Gem com `gemini-app/GEM-instrucoes.md` |
+
+## Claude chat e Cowork (Skill)
+
+1. Gere a skill: `python empacotar_skill.py` → `dist/estudio-criativo.zip` e `dist/estudio-criativo-contexto.md`.
+2. No Claude: **Configurações → Capacidades → Skills → Enviar skill** e escolha o zip (precisa de "Execução de código e criação de arquivos" ligada). No Cowork, a mesma skill fica disponível nas conversas.
+3. Numa conversa nova, mande as fotos/links/pedido. A skill é carregada sozinha; o `-contexto.md` traz o histórico e as lições do projeto (já vai dentro da skill, mas pode ser colado na conversa).
 
 ## 1. Instalar (uma vez)
 
