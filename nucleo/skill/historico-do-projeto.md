@@ -42,6 +42,10 @@
    - **Acabamento** `"acabamento": "cinema" | "filme" | "noturno"` (cor, vinheta, grão, barras de cinema na abertura) e guia `CINEMA.md` (linguagem de câmera e corte, HyperFrames, Remotion).
    - Repertório com formatos de reel que viralizam em 2026, perfis de referência (vendedores de carro) e números de terceiros marcados como hipótese.
 
+8. **Primeiro teste do briefing de produção: Fastback em vídeo para Status (16/10/2026)** — 2 rodadas de perguntas (pacote, peças, onde posta, dados; música, efeitos, montagem, voz/duração); o usuário escolheu todas as recomendações. Reel premium em HTML (24 s, cinematográfica do motor v2, marcadores, revelação no drop). Crítico: rodada 1 REVISAR 6,8 → rodada 2 APROVADO 8,3. **Aprovado pelo cliente.** Gancho final: "DIRETO COM O DONO · Fastback automático · Sem loja no meio: fala direto comigo"; CTA único "Quer ano, km e valor? Responde FASTBACK".
+   - O crítico sugeriu a etiqueta "VENDO O MEU" e foi vetado (repete o "Tô vendendo…" reprovado).
+   - Checar as faixas do Status em resolução cheia pegou uma linha quebrada invadindo os 320 px de baixo.
+
 ### Copy atual da Oroch (Status)
 
 | Tela | Texto |
