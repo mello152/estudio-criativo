@@ -30,11 +30,19 @@ def diagnostico():
             r["chromium"] = f"FALTA ({str(e)[:160]}) - so precisa para capturar sites"
     prov = cfg.get("provedor_imagem")
     r["gerador_de_imagem"] = prov or "nao configurado (opcional: coloque GEMINI_API_KEY no .env)"
+    try:
+        import google.genai  # noqa: F401
+        r["google-genai"] = "ok"
+    except Exception:
+        r["google-genai"] = "opcional (pip install google-genai) - Lyria, voz, Veo e analise pelo Gemini"
+    r["gemini_api"] = "chave ok" if cfg.get("gemini_key") else "sem GEMINI_API_KEY (trilha sintetizada continua funcionando)"
     r["git"] = shutil.which("git") or "FALTA (so precisa para ler repositorios)"
     essenciais = ("PIL", "numpy")
     r["ok"] = all(r[k] == "ok" for k in essenciais)
     r["resumo"] = ("Artes e carrosseis: " + ("prontos" if r["ok"] else "instale Pillow e numpy") +
                    " | Reels: " + ("prontos" if "FALTA" not in r["ffmpeg"] + r["ffprobe"] else "instale o ffmpeg") +
                    " | Captura de site: " + ("pronta" if r.get("chromium") == "ok" else "instale playwright+chromium") +
-                   " | Imagem por IA: " + ("pronta" if prov else "sem chave"))
+                   " | Imagem por IA: " + ("pronta" if prov else "sem chave") +
+                   " | Gemini (musica/voz/Veo/analise): " +
+                   ("pronto" if cfg.get("gemini_key") and r["google-genai"] == "ok" else "falta chave ou google-genai"))
     return r

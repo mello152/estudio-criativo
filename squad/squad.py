@@ -15,6 +15,8 @@ Subcomandos (todos aceitam --params '<json>' ou --spec arquivo.json, e imprimem 
   reel       renderiza video 9:16 (ou outro formato) com motion graphics e trilha sintetizada
   contato    gera folha de contato de um video ou de uma pasta de imagens
   historico  registra/lista o que ja foi publicado (para variar formatos e receitas)
+  trilha     gera so a trilha (8 estilos) para ouvir antes do reel
+  gemini     Gemini: musica (Lyria), voz (TTS), video de fundo (Veo), analisar (critica/decupagem com Gemini 4 Argon)
 
 Uso: python squad/squad.py <comando> --dir clientes/<cliente> (--spec arquivo.json | --params '{...}')
 Veja REFERENCIA.md para o formato de cada spec.
@@ -33,7 +35,8 @@ def main():
     ap = argparse.ArgumentParser(prog="squad", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("comando", choices=["estado", "clientes", "novo_cliente", "imagem", "capturar", "repo", "arte",
-                                        "pacote", "fotos", "reel", "contato", "historico", "diagnostico"])
+                                        "pacote", "fotos", "reel", "contato", "historico", "diagnostico",
+                                        "trilha", "gemini"])
     ap.add_argument("--params", help="parametros em JSON")
     ap.add_argument("--spec", help="arquivo JSON com os parametros")
     ap.add_argument("--dir", default=".", help="pasta do projeto (padrao: atual)")
@@ -83,6 +86,12 @@ def main():
         elif args.comando == "historico":
             from sq_historico import historico
             emitir(historico(p, base))
+        elif args.comando == "trilha":
+            from sq_audio import trilha_cmd
+            emitir(trilha_cmd(p, base))
+        elif args.comando == "gemini":
+            from sq_gemini import gemini
+            emitir(gemini(p, base))
         elif args.comando == "diagnostico":
             from sq_diag import diagnostico
             emitir(diagnostico())

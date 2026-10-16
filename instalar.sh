@@ -24,6 +24,7 @@ VPY="$RAIZ/.venv/bin/python"
 "$VPY" -m pip install -q --upgrade pip
 "$VPY" -m pip install -q pillow numpy playwright
 "$VPY" -m pip install -q pillow-heif || echo "pillow-heif nao instalado (so afeta fotos .heic)"
+"$VPY" -m pip install -q google-genai || echo "google-genai nao instalado (so afeta Lyria, voz, Veo e analise pelo Gemini)"
 "$VPY" -m playwright install chromium || echo "AVISO: Chromium nao instalado (so afeta a captura de sites)."
 
 echo "==> 3/5 Configuracao do motor"

@@ -38,7 +38,9 @@ python squad/squad.py <comando> --dir clientes/<cliente> --spec clientes/<client
 | `imagem` | imagem gerada por IA (fundo, textura, ilustração, conceito); aceita `referencias` de estilo |
 | `arte` | carrossel, post, story e status (16 tipos de slide) |
 | `pacote` | os mesmos slides em vários formatos de uma vez |
-| `reel` | vídeo 9:16 com motion graphics e trilha; `quadros` para prévia rápida |
+| `reel` | vídeo 9:16 com motion graphics e trilha; `quadros` para prévia rápida; `musica` escolhe estilo e fonte (sintetizada, Lyria ou arquivo) |
+| `trilha` | só o áudio, para ouvir o estilo antes do reel |
+| `gemini` | `musica` (Lyria), `voz` (locução), `video` (fundo pelo Veo, nunca o produto), `analisar` (2ª opinião ou decupagem de referência) |
 | `contato` | folha de contato de um vídeo ou de uma pasta |
 | `historico` | o que já foi publicado (para variar) e registro do que foi aprovado |
 | `diagnostico` | o que está instalado e o que falta |

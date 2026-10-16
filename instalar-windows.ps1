@@ -70,6 +70,7 @@ Passo '3/6 Bibliotecas Python e navegador para capturar sites'
 & $py -m pip install --user -q --upgrade pip
 & $py -m pip install --user -q pillow numpy playwright
 try { & $py -m pip install --user -q pillow-heif } catch { Write-Host 'pillow-heif nao instalado (so afeta fotos .heic)' }
+try { & $py -m pip install --user -q google-genai } catch { Write-Host 'google-genai nao instalado (so afeta Lyria, voz, Veo e analise pelo Gemini)' }
 try { & $py -m playwright install chromium } catch { Write-Host 'AVISO: Chromium nao instalado (so afeta a captura de sites).' -ForegroundColor Yellow }
 
 # ---------------------------------------------------------------- configuracao

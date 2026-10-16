@@ -922,7 +922,19 @@ class Reel:
         self.fps = int(spec.get("fps", 30))
         self.seed = int(spec.get("seed", 1))
         rng = random.Random(self.seed)
-        self.bpm = float(spec.get("bpm") or rng.choice([100, 112, 120, 128]))
+        self.musica = dict(spec.get("musica") or {})
+        bpm_antigo = float(rng.choice([100, 112, 120, 128]))  # mantem o sorteio visual de seeds antigos igual
+        if spec.get("bpm"):
+            self.bpm = float(spec["bpm"])
+        elif self.musica.get("fonte") == "sem_estilo":
+            self.bpm = bpm_antigo
+        else:
+            # sem BPM: escolhe o estilo da trilha primeiro (rodizio pelo seed, pulando os recentes) e usa o BPM dele
+            from sq_audio import bpm_sugerido, resolver_estilo
+            if self.musica.get("estilo") in (None, "", "auto"):
+                evitar = list(self.musica.get("evitar") or []) + ["lofi"]  # lo-fi so quando pedido
+                self.musica["estilo"] = resolver_estilo("auto", self.seed, evitar)
+            self.bpm = bpm_sugerido(self.musica["estilo"], self.seed)
         self.beat = 60.0 / self.bpm
         self.marca = carregar_marca(spec.get("marca"), base_dir)
         self.logo = abrir(self.marca["logo"]) if self.marca.get("logo") else None
@@ -1062,6 +1074,91 @@ class Reel:
         return ev
 
 
+# ---------------------------------------------------------------- acabamento cinematografico
+
+ACABAMENTOS = {
+    # cor (contraste/saturacao leves + sombras frias e altas quentes), vinheta e grao de filme
+    "cinema": "eq=contrast=1.07:saturation=1.06:gamma=0.98,colorbalance=rs=-0.03:bs=0.04:rh=0.04:bh=-0.03,"
+              "vignette=angle=PI/5,noise=alls=6:allf=t:all_seed={seed}",
+    "filme": "eq=contrast=1.04:saturation=0.92,colorbalance=rm=0.03:bm=-0.02,curves=preset=vintage,"
+             "vignette=angle=PI/4.5,noise=alls=9:allf=t:all_seed={seed}",
+    "noturno": "eq=contrast=1.1:saturation=1.1:brightness=-0.02,colorbalance=bs=0.06:bm=0.03:rh=0.03,"
+               "vignette=angle=PI/4,noise=alls=5:allf=t:all_seed={seed}",
+}
+
+
+def _acabamento(saida, tipo, seed, crf, preset):
+    """Pos-processo leve no MP4. Barras de cinema (2.39:1) so na abertura, fora da area de texto."""
+    if isinstance(tipo, dict):
+        nome, barras = tipo.get("estilo", "cinema"), float(tipo.get("barras_s", 0))
+    else:
+        nome, barras = tipo, 2.0
+    if nome not in ACABAMENTOS:
+        raise ErroSquad(f"acabamento invalido: {nome}. Use: {', '.join(ACABAMENTOS)}")
+    vf = ACABAMENTOS[nome].format(seed=int(seed) % 9999 + 1)
+    if barras > 0:  # barras entram fechando e somem: efeito de abertura de filme
+        h = "ih*0.07"
+        vf += (f",drawbox=x=0:y=0:w=iw:h={h}:color=black:t=fill:enable='lt(t,{barras})',"
+               f"drawbox=x=0:y=ih-{h}:w=iw:h={h}:color=black:t=fill:enable='lt(t,{barras})'")
+    tmp = saida.replace(".mp4", ".acab.mp4")
+    subprocess.run([bin_ffmpeg(), "-y", "-loglevel", "error", "-i", saida, "-vf", vf, "-c:v", "libx264", "-crf", str(crf),
+                    "-preset", preset, "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, saida)
+
+
+# ---------------------------------------------------------------- trilha
+
+def _trilha(reel, spec, base_dir, wav):
+    """Escolhe a fonte da trilha. spec["musica"]:
+      fonte: sintetizada (padrao) | lyria (Gemini) | arquivo (trilha licenciada do cliente)
+      estilo: auto | house | trap | phonk | funk | lofi | pop | acustico | cinematico
+      evitar: estilos usados nos ultimos reels (o 'auto' pula esses)
+      arquivo: caminho da musica (fonte=arquivo); inicio_s: onde comecar (senao alinha ao grid)
+      humor, extra, imagens, modelo: para o Lyria
+    spec["locucao"]: {"arquivo": "...wav", "inicio_s": 0.4, "volume": 1.0} soma a voz e abaixa a musica embaixo dela.
+    """
+    from sq_audio import sintetizar, trilha_externa, resolver_estilo
+    m = reel.musica
+    fonte = m.get("fonte", "sintetizada")
+    eventos = reel.eventos_audio()
+    drop_b = int(round(reel.drop_t / reel.beat)) if reel.drop_t else None
+    info = None
+    if fonte == "lyria":
+        try:
+            from sq_gemini import musica as lyria, marcar_uso
+            estilo = resolver_estilo(m.get("estilo"), reel.seed, m.get("evitar"))
+            cenas = [{"inicio_s": c["t0"], "fim_s": c["t1"],
+                      "energia": "peak energy, main hook" if c["d"].get("drop") else "steady groove"} for c in reel.cenas]
+            r = lyria({"estilo": estilo, "bpm": reel.bpm, "duracao": reel.dur, "cenas": cenas,
+                       "drop_s": reel.drop_t, "humor": m.get("humor"), "extra": m.get("extra"),
+                       "imagens": m.get("imagens", []), "modelo": m.get("modelo"), "variacao": m.get("variacao", 0),
+                       "pasta": m.get("pasta", "marca/musicas")}, base_dir)
+            info = trilha_externa(wav, r["arquivo"], reel.dur, reel.bpm, eventos, ffmpeg=bin_ffmpeg(), seed=reel.seed)
+            marcar_uso(r["arquivo"])
+            info.update({"fonte": "lyria", "estilo": estilo, "modelo": r["modelo"], "cache": r["cache"]})
+        except Exception as e:  # sem chave/SDK/rede: nao trava o reel, cai na sintetizada e avisa
+            info = sintetizar(wav, reel.dur, reel.bpm, reel.seed, eventos, ffmpeg=bin_ffmpeg(), drop_batida=drop_b,
+                              estilo=m.get("estilo"), evitar=m.get("evitar"))
+            info["aviso"] = f"Lyria indisponivel ({type(e).__name__}: {str(e)[:160]}); usei a trilha sintetizada."
+    elif fonte == "arquivo":
+        arq = m.get("arquivo")
+        if not arq:
+            raise ErroSquad("musica.fonte=arquivo pede musica.arquivo")
+        arq = arq if os.path.isabs(arq) else os.path.join(base_dir, arq)
+        info = trilha_externa(wav, arq, reel.dur, reel.bpm, eventos, ffmpeg=bin_ffmpeg(), inicio=m.get("inicio_s"),
+                              seed=reel.seed)
+    else:
+        info = sintetizar(wav, reel.dur, reel.bpm, reel.seed, eventos, ffmpeg=bin_ffmpeg(), drop_batida=drop_b,
+                          tom=m.get("tom"), estilo=m.get("estilo"), evitar=m.get("evitar"))
+    loc = spec.get("locucao")
+    if loc and loc.get("arquivo"):
+        from sq_audio import mixar_locucao
+        arq = loc["arquivo"] if os.path.isabs(loc["arquivo"]) else os.path.join(base_dir, loc["arquivo"])
+        mixar_locucao(wav, arq, float(loc.get("inicio_s", 0.3)), float(loc.get("volume", 1.0)), ffmpeg=bin_ffmpeg())
+        info["locucao"] = os.path.basename(arq)
+    return info
+
+
 # ---------------------------------------------------------------- render paralelo
 
 _R = None
@@ -1129,11 +1226,10 @@ def renderizar_reel(spec, base_dir="."):
     tmp = tempfile.mkdtemp(prefix="squad-reel-")
     wav = os.path.join(tmp, "audio.wav")
     tem_audio = spec.get("audio", True)
+    trilha = None
     if tem_audio:
-        from sq_audio import sintetizar
-        drop_b = int(round(reel.drop_t / reel.beat)) if reel.drop_t else None
-        sintetizar(wav, reel.dur, reel.bpm, reel.seed, reel.eventos_audio(), ffmpeg=bin_ffmpeg(),
-                   drop_batida=drop_b)
+        trilha = _trilha(reel, spec, base_dir, wav)
+        base_info["trilha"] = trilha
     crf = int(spec.get("crf", 20))
     cmd = [bin_ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
            f"{reel.W}x{reel.H}", "-r", str(reel.fps), "-i", "-"]
@@ -1168,6 +1264,8 @@ def renderizar_reel(spec, base_dir="."):
         proc.wait()
     if proc.returncode != 0:
         raise ErroSquad("ffmpeg falhou ao gerar o video")
+    if spec.get("acabamento"):
+        _acabamento(saida, spec["acabamento"], reel.seed, crf, spec.get("preset", "medium"))
 
     # ------------------------------------------------ portoes automaticos (secao 8 do guia)
     portoes = {}

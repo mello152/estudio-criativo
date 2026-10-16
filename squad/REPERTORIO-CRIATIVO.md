@@ -119,6 +119,38 @@ Fórmula que funciona (pesquisa em guias de venda de seminovos e de vendedores p
 
 Estrutura: gancho (0–2 s) → desenvolvimento rápido → **drop** (o momento mais forte) → CTA. Legenda embutida, porque muita gente assiste sem som.
 
+**Trilha**: varie o estilo (`musica.estilo`) e passe os 2 últimos em `evitar`. Se o cliente quiser som em alta, publique com `"audio": false` (ou trilha baixa) e escolha o áudio **dentro do app**; nunca baixe música comercial para o arquivo.
+
+### 6.1 Formatos de reel que viralizam em 2026 (hipóteses de mercado)
+
+| Formato | Como fica no estúdio |
+|---|---|
+| **Glow-up / antes e depois**: resultado nos primeiros 1–2 s, explicação depois | funilaria, limpeza, estética: abrir pelo "depois" real |
+| **POV / bastidor**: rotina, processo, erros | reel `fotos` com fotos do processo; legenda "POV: ..." |
+| **A ou B**: pergunta que pede comentário | `comparativo` no carrossel; no reel, 2 opções e "comenta A ou B" |
+| **Loop curto**: o fim encaixa no começo | `"loop": true` no spec (portão 7) |
+| **"Pare de fazer X"**: contraste, dor e solução | `frase_impacto` ou `manchete` |
+| **Tutorial rápido**: prova rápida, passos curtos, resultado no fim | `passo_a_passo` |
+| **Achado / garimpo**: o vendedor mostra uma peça rara e conta por que é rara | `produto` com foto real e dado verificável |
+
+Fonte dos formatos: guia de Reels 2026 de Rafael Terra (rafaelterra.com.br). Use como cardápio, não como regra.
+
+### 6.2 Perfis de referência (estudar estrutura, nunca copiar)
+
+Vendedores de carro que viraram fenômeno no Instagram (reportagem do Terra, 23/08/2026):
+- **@tcar / @tiagotcar** (Tiago da Tcar; cerca de 4,3 mi e 2,2 mi de seguidores): rotina da loja, estoque e entregas a clientes conhecidos. Lição: o perfil é a vitrine, com gente e bastidor.
+- **@paitomotors** (mais de 600 mil): chegada de superesportivos e exclusividade. Lição: "chegou" + raridade real.
+- **@reginaldodecampinas** (mais de 600 mil): caça carros antigos quase zero e documenta cada achado. Lição: série com o mesmo formato, cada episódio um achado.
+
+Use `gemini` `analisar` com `"modo": "decupar"` num reel de referência salvo pelo usuário para tirar gancho, cortes e uso da música, e adapte a **estrutura** ao cliente.
+
+### 6.3 Números citados por terceiros (conferir no próprio perfil)
+
+- Reels em que mais de 60% passam dos 3 s tiveram de 5 a 10 vezes mais alcance que os abaixo de 40%; legenda na tela subiu a conclusão de ~37% para ~65% (Metricool, citado pela Creator Lane).
+- Em contas com menos de 50 mil seguidores, Reels tiveram alcance médio de ~31% e 55% das visualizações de não seguidores (estudo de 10 mil posts da IceKulfi, citado pela Creator Lane).
+- Desde 30/04/2026, contas com 10 ou mais repostagens em 30 dias ficam fora das recomendações (Tubefilter, citado pela Creator Lane). Originalidade é obrigação.
+- Envios por alcance são apontados como sinal forte para chegar a não seguidores (falas de Adam Mosseri resumidas por blogs; sem número oficial).
+
 ---
 
 ## 7. Do pedido mínimo à peça pronta

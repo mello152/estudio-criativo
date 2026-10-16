@@ -232,11 +232,36 @@ Campos comuns de qualquer cena: `batidas`, `drop` (o momento mais importante: ri
 
 - `formato`: `reels` (padrão), `feed`, `quadrado`, `paisagem`
 - `duracao`: segundos aproximados (as batidas são ajustadas). Sem isso, usa a soma das batidas padrão.
-- `bpm`: se faltar, sorteado pelo seed entre 100, 112, 120 e 128
-- `seed`: muda BPM, transições, fundos, decoração, câmera e tom da trilha. **Para variar o reel do dia, mude o seed.**
-- `audio`: `false` para vídeo mudo
+- `bpm`: se faltar, vem do estilo da trilha (cada estilo tem seu andamento; ex.: house 120–126, phonk 130–150)
+- `seed`: muda BPM, transições, fundos, decoração, câmera e a trilha (estilo em rodízio, tom, progressão, groove e melodia). **Para variar o reel do dia, mude o seed.**
+- `musica`: de onde vem a trilha (ver "Trilha do reel" abaixo). Sem o campo, o motor sintetiza e escolhe o estilo em rodízio pelo seed.
+- `locucao`: `{"arquivo": "conteudo/.../locucao.wav", "inicio_s": 0.4, "volume": 1.0}` soma uma voz (gravada pelo cliente ou gerada com `gemini` `voz`) e abaixa a música só enquanto a voz fala.
+- `audio`: `false` para vídeo mudo (use quando o som for escolhido dentro do Instagram/TikTok na hora de postar)
+- `acabamento`: `"cinema"`, `"filme"` ou `"noturno"` (cor, vinheta, grão e barras de cinema na abertura); veja `CINEMA.md`
 - `quadros`: lista de números de quadro para uma **prévia rápida em PNG** (sem vídeo). Ex.: `[0, 45, 90, 150, 240, 330, 420]`
 - `workers`: processos em paralelo (padrão do `config.json`)
+
+### Trilha do reel (`musica`)
+
+Por que mudou: a trilha antiga repetia a mesma progressão, o mesmo groove e os mesmos timbres em todo reel. Agora são 8 estilos com arranjo em seções (intro, subida, drop, segunda metade do drop com outro groove e melodia uma oitava acima, respiro e saída), melodia gerada com motivo e resposta, reverb, sidechain e efeitos que variam a cada corte.
+
+| `musica.fonte` | O que faz | Precisa de |
+|---|---|---|
+| `sintetizada` (padrão) | o motor compõe no BPM do roteiro | nada |
+| `lyria` | o Gemini (Lyria) compõe instrumental com prompt por timestamps das cenas; guarda em `marca/musicas/` e reaproveita | `GEMINI_API_KEY` + `pip install google-genai` (sem isso, cai na sintetizada e avisa em `trilha.aviso`) |
+| `arquivo` | usa uma música pronta (licenciada ou do cliente) e alinha ao grid de batidas | `musica.arquivo` (mp3/wav); `inicio_s` opcional |
+
+Estilos (`musica.estilo`): `house`, `funk` (célula 3-3-2), `trap`, `phonk` (bom para carro), `pop`, `acustico` (violão, bom para comida, serviço, loja), `lofi` (calmo; só quando pedido), `cinematico` (drone, cordas, tambores, braam no drop; bom para produto premium) ou `auto`.
+Outros campos: `evitar` (lista dos estilos usados nos últimos reels; o `auto` pula), `tom` (ex.: `"la_menor"`, `"re_dorico"`), e para o Lyria `humor`, `extra`, `imagens` (até 10 fotos para inspirar a música), `modelo`, `variacao` (gera outra versão do mesmo prompt).
+
+O JSON do reel devolve `trilha` (estilo, tom, progressão, groove, seções). Registre no `historico` e passe os 2 últimos estilos em `evitar` no próximo reel.
+
+```json
+{"receita": "fotos", "seed": 12, "musica": {"estilo": "cinematico", "evitar": ["phonk"]}}
+{"receita": "produto", "seed": 4, "musica": {"fonte": "lyria", "estilo": "phonk", "humor": "confiante, noturno", "imagens": ["entrada/fotos/frente.jpg"]}}
+```
+
+Para ouvir antes de montar o vídeo: `trilha` gera só o áudio (`{"estilo": "funk", "seed": 3, "duracao": 15, "drop_s": 6}`).
 
 ### Portões automáticos (seção 8 do guia)
 
@@ -263,6 +288,20 @@ Se algum falhar: **remende, não reescreva**. Ajuste só a cena citada (texto ma
 - Sem chave configurada o comando avisa; o resto do motor funciona normalmente.
 
 Bom prompt (em inglês): assunto + estilo + luz + enquadramento + paleta da marca + "no text, no logos, no people". Exemplo: `"Abstract background for a social media post, soft orange (#FF6B35) and dark navy gradient, subtle geometric shapes, clean empty space in the center for text, no text, no logos"`.
+
+## gemini — música, voz, vídeo de fundo e 2ª opinião
+
+Usa o SDK `google-genai` e a `GEMINI_API_KEY` do `.env`. Campo `acao`:
+
+| `acao` | Para quê | Campos | Modelo padrão |
+|---|---|---|---|
+| `musica` | trilha instrumental (Lyria), salva em `marca/musicas/` | `estilo`, `bpm`, `duracao`, `drop_s`, `cenas`, `humor`, `imagens`, `prompt` | `lyria-3-clip-preview` (30 s); `lyria-3.5` para música longa |
+| `biblioteca` | lista as músicas já geradas, das menos usadas para as mais usadas | `pasta` | — |
+| `voz` | locução em PT-BR para o reel ou status | `texto`, `estilo`, `voz` (Kore, Puck…), `saida` | `gemini-3.8-flash-tts` |
+| `video` | **fundo/ambiente** 9:16 para reel (nunca o produto; o comando recusa prompt com marca, placa ou modelo) | `prompt`, `negativo`, `resolucao`, `saida` | `veo-3.1-lite-generate-preview` (pago) |
+| `analisar` | 2ª opinião com nota por tela (`modo: "critica"`) ou decupagem de reel de referência (`modo: "decupar"`) | `arquivos` (PNG/MP4), `texto`, `saida` | `gemini-4-argon` |
+
+Troque o modelo no spec (`modelo`) ou no `.env` (`GEMINI_MODELO_MUSICA`, `GEMINI_MODELO_VOZ`, `GEMINI_MODELO_VIDEO`, `GEMINI_MODELO_TEXTO`). Tudo do Gemini é rascunho ou 2ª opinião: a nota final e a aprovação continuam com o crítico do Claude. Áudio e vídeo gerados levam marca d'água SynthID.
 
 ## historico
 
