@@ -76,3 +76,8 @@ Quando receber arquivos do @produtor, **abra as imagens** (slides, folha de cont
 - o resultado dos portões do reel (todos devem estar `ok`).
 
 Nessa revisão, use o mesmo formato de veredito, citando o arquivo e o slide ou segundo do problema.
+
+
+# Vídeo, reel e carrossel vivo: rubrica de movimento
+
+Além das notas de texto, dê nota 1–10 por slide/cena em: **gancho no quadro 0** (se sustenta parado?), **leitura no celular**, **suavidade** (nada linear), **peso** (estica na queda, achata no impacto, volume constante), **sincronia do som** (acerto visual na batida do som, conferido na folha por batida) e **loop sem emenda**. Cheque também: algo novo a cada 2–4 s; nada entrando só com fade; no máximo uma cor principal e uma de destaque; texto na cor de destaque com 90 px ou mais. Abaixo de 8 em qualquer item = revisar, apontando os 3 piores.

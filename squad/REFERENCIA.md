@@ -289,6 +289,17 @@ Se algum falhar: **remende, não reescreva**. Ajuste só a cena citada (texto ma
 
 Bom prompt (em inglês): assunto + estilo + luz + enquadramento + paleta da marca + "no text, no logos, no people". Exemplo: `"Abstract background for a social media post, soft orange (#FF6B35) and dark navy gradient, subtle geometric shapes, clean empty space in the center for text, no text, no logos"`.
 
+## vivo — carrossel vivo (cada slide um MP4 em loop)
+
+Regras completas, contrato do HTML e fluxo em `CARROSSEL-VIVO.md`. Resumo: cada slide é um HTML com `window.VIVO = {bpm: 120, compassos: 2, sons: [{batida: 1, som: "impacto"}]}` e `window.seek(t)` (função pura do tempo; use `squad/modelos/vivo-base.js`). O motor compõe uma trilha só para o carrossel, corta um trecho por slide, renderiza 1080×1350 a 30 fps e roda os portões (textos, loop de imagem, sem acerto nos últimos 0,8 s, determinismo, som, arquivo).
+
+```json
+{"formato": "feed", "bpm": 120, "seed": 4, "cor_destaque": "#F5C518", "musica": {"estilo": "house"},
+ "slides": [{"html": "conteudo/AAAA-MM-DD/vivo/slide1.html"}, {"html": "conteudo/AAAA-MM-DD/vivo/slide2.html"}],
+ "saida": "conteudo/AAAA-MM-DD/vivo", "somente_previa": false}
+```
+Com `"somente_previa": true` gera só capas, folhas por batida e portões (rápido, para revisar antes do vídeo).
+
 ## gemini — música, voz, vídeo de fundo e 2ª opinião
 
 Usa o SDK `google-genai` e a `GEMINI_API_KEY` do `.env`. Campo `acao`:

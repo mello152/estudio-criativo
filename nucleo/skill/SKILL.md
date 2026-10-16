@@ -89,6 +89,7 @@ No Gemini, o carrossel usa só **fundo ou ilustração por tela**, com prompt de
 - **Veo** só para fundo de ambiente (estrada, cozinha, vitrine desfocada). O produto real entra por cima, como foto.
 - **Gemini 4 Argon** (`gemini` `analisar`): 2ª opinião com nota por tela das peças prontas e decupagem de reels de referência (gancho, cortes, uso da música, por que funciona). A nota que vale continua sendo a do crítico do Claude.
 - **Acabamento cinematográfico** (para reel premium em HTML próprio): veja `references/CINEMA.md`.
+- **Carrossel vivo** (`vivo`): depois do briefing, mostre BRIEF + STORYBOARD com uma linha por batida e **espere o OK antes de escrever código**. Use `scripts/modelos/vivo-base.js` (easing, mola, peso, ritmo, grão com semente). Rode primeiro com `somente_previa`, olhe a folha por batida (o acerto visual cai na batida do som?), dê nota 1–10 por slide (gancho no quadro 0, leitura no celular, suavidade, peso, sincronia, loop) e corrija até tudo ≥ 8. Regras de movimento e de visual em `references/CARROSSEL-VIVO.md`.
 
 ## 4. Regras inegociáveis
 
@@ -129,5 +130,6 @@ Salve também `conteudo/AAAA-MM-DD/legendas.md` e `entrega.md`. Depois que o usu
 | `capturar`, `repo` | telas reais de um site; dados de um repositório |
 | `imagem` | imagem por IA (Gemini) para fundos e conceitos |
 | `trilha` | só a trilha (8 estilos) para ouvir antes do reel |
+| `vivo` | carrossel vivo: cada slide um MP4 4:5 em loop, mesma música continuando, portões de loop e de texto (ver `references/CARROSSEL-VIVO.md`) |
 | `gemini` | `musica` (Lyria), `voz` (locução PT-BR), `video` (fundo pelo Veo), `analisar` (2ª opinião e decupagem com Gemini 4 Argon) |
 | `historico`, `contato`, `diagnostico` | memória do que foi postado; folha de contato; o que está instalado |

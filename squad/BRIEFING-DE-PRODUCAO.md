@@ -41,6 +41,10 @@ Se o briefing do cliente estiver vazio, troque a pergunta 4 por "O que você ven
 | 3 | **Estrutura** | Lista salvável · Mito x verdade / comparativo · Foto + legenda curta por tela · Pergunta/enquete para conversar |
 | 4 | **Voz do cliente** | Usar a voz confirmada · Montar agora (3 a 5 textos reais) · Seguir o tom do briefing (voz estimada) |
 
+### Se houver carrossel
+
+A 1ª pergunta da rodada 2 passa a ser **Carrossel estático ou vivo?**: Estático (imagens; mais rápido, bom para lista salvável) · **Vivo** (cada slide um vídeo curto em loop com a música continuando; para chamar atenção no feed, ver `CARROSSEL-VIVO.md`). Se for vivo, as perguntas de música e efeitos do vídeo valem para ele, e depois do briefing vem o **STORYBOARD por batida para aprovação** antes de qualquer código.
+
 Com vídeo **e** estático no mesmo pacote, use as 4 perguntas do vídeo e acrescente o estilo visual na Ficha como recomendação (o usuário corrige se quiser).
 Se a dúvida "foto da marca ou referência?" existir, ela entra no lugar da pergunta menos importante.
 

@@ -38,7 +38,7 @@ def montar():
     copiar_motor(os.path.join(skill, "scripts"))
     refs = os.path.join(skill, "references")
     os.makedirs(os.path.join(refs, "papeis"))
-    for doc in ("REPERTORIO-CRIATIVO.md", "REFERENCIA.md", "GUIA-MOTION-GRAPHICS.md", "CINEMA.md", "BRIEFING-DE-PRODUCAO.md"):
+    for doc in ("REPERTORIO-CRIATIVO.md", "REFERENCIA.md", "GUIA-MOTION-GRAPHICS.md", "CINEMA.md", "BRIEFING-DE-PRODUCAO.md", "CARROSSEL-VIVO.md"):
         shutil.copy2(os.path.join(RAIZ, "squad", doc), refs)
     shutil.copy2(os.path.join(RAIZ, "nucleo", "skill", "historico-do-projeto.md"), refs)
     for p in os.listdir(os.path.join(RAIZ, "nucleo", "papeis")):
