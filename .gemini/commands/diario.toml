@@ -2,6 +2,9 @@ description = "Gera o pacote de conteudo do dia (reels + carrossel/post + story/
 prompt = '''
 Antes de tudo, siga o "Começo de todo trabalho" do estúdio (cliente → `estado` → o que veio na mensagem → pacote e peças, se ainda não estiverem claros).
 
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
+
 Crie o pacote de conteúdo de hoje para este projeto. Observações do usuário (podem estar vazias): {{args}}
 
 1. Leia o `BRIEFING.md` e o `marca/marca.json`. Se faltar o essencial, pergunte (no máximo 3 perguntas) ou siga com suposições declaradas.

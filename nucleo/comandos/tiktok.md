@@ -1,6 +1,8 @@
 ---
 description: Cria conteudo nativo para TikTok (video 9:16 ou carrossel em modo foto) sobre um tema
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 TikTok sobre: {{pedido}}
 

@@ -1,6 +1,8 @@
 ---
 description: Gera o pacote de conteudo do dia (reels + carrossel/post + story/status + legendas por plataforma), variando em relacao aos ultimos dias
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Crie o pacote de conteúdo de hoje para este projeto. Observações do usuário (podem estar vazias): {{pedido}}
 

@@ -4,6 +4,9 @@ description: "Cria conteudo so a partir das fotos do cliente (carrossel + story/
 
 Antes de tudo, siga o "Começo de todo trabalho" do estúdio (cliente → `estado` → o que veio na mensagem → pacote e peças, se ainda não estiverem claros).
 
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
+
 Fotos e observações: $ARGUMENTS
 (Se não vier uma pasta, use `entrada/fotos/`.)
 

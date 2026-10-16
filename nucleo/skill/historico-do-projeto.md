@@ -65,6 +65,7 @@
 10. **Crítica com nota por tela/slide**, não só do conjunto. Frase vaga ("entra fácil") não passa.
 11. **Fale a língua do comprador do produto**: veja como o fabricante e a imprensa posicionam o produto. Oroch = picape de lazer e família → "bagagem, viagem, lazer", não "carga".
 12. **Trilha não se repete**: escolha o estilo pelo comprador e passe os 2 últimos em `evitar`. Som em alta do Instagram/TikTok é escolhido no app, nunca baixado para o arquivo.
+13. **Briefing de produção sempre (pedido do usuário, 16/10/2026)**: antes de todo criativo, perguntar pacote, peças, onde vai ser postado, objetivo, música, efeitos, como montar e voz/duração, com a recomendação primeiro. Ver `BRIEFING-DE-PRODUCAO.md`.
 
 ### Copy aprovada do Fastback (exemplo de referência)
 

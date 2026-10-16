@@ -1,6 +1,8 @@
 ---
 description: Monta o calendario de conteudo da semana (pilares, formatos, ganchos e CTAs) para todas as redes
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Calendário da semana. Observações: {{pedido}}
 

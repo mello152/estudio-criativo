@@ -17,12 +17,15 @@ O usuário trabalha mandando pouco: **fotos de referência, fotos da marca, link
 2. **O que chegou.** Rode `python squad/squad.py estado --dir clientes/<cliente>`. Junte com o que veio na mensagem:
    - **imagens anexadas/coladas na conversa**: olhe cada uma e decida se é **foto da marca** (produto, loja, equipe, bastidor: pode entrar na peça) ou **referência** (post de outra marca, print, estilo que o usuário gosta: só inspira, nunca é publicada). Se não der para saber, pergunte junto com a pergunta do passo 3. O motor só usa arquivos em disco: se a imagem só existe na conversa, peça para o usuário salvá-la em `clientes/<cliente>/entrada/fotos/` (marca) ou `entrada/referencias/` (referência).
    - **links**: site da marca → `capturar` (telas reais, cores, textos); perfil/post de referência ou concorrente → @pesquisador; repositório → `repo`. Salve os links em `entrada/links.txt`.
-3. **Pergunte o pacote** (sempre, antes de produzir, a menos que o pedido já diga):
-   Pergunte numa mensagem curta e **espere a resposta** antes de produzir:
-   > **1. Que pacote você quer?** (a) Diário — o conteúdo de hoje · (b) Semanal — calendário de 7 dias + produção · (c) Só uma peça
-   > **2. Quais peças entram?** (pode marcar várias) Imagem/post · Carrossel · Reels/TikTok · Story · Status do WhatsApp
-   Aceite respostas curtas como "a, carrossel e status".
-4. **Briefing mínimo.** Se o `estado` mostrar briefing quase vazio, faça no máximo 3 perguntas objetivas (o que vende, para quem, objetivo agora) na mesma rodada da pergunta do pacote. O resto, deduza do site, das fotos e das referências e declare como suposição.
+3. **Briefing de produção — sempre, antes de qualquer criativo** (regra do usuário; detalhes e opções em `squad/BRIEFING-DE-PRODUCAO.md`). Pergunte de forma profissional: opções objetivas, a recomendação da squad em primeiro lugar com o motivo, e espere a resposta. Pule só o que o pedido já respondeu explicitamente; nunca pule a rodada por ser pedido rápido ou teste.
+   Pergunte numa mensagem curta, em no máximo 2 rodadas, e **espere a resposta** antes de produzir. Exemplo da rodada 1:
+   > **1. Pacote:** (a) Diário · (b) Semanal · (c) Só uma peça
+   > **2. Peças** (várias): Imagem/post · Carrossel · Reels/TikTok · Story · Status do WhatsApp
+   > **3. Onde vai ser postado** (várias): Instagram · TikTok · Status do WhatsApp · Facebook/LinkedIn
+   > **4. Objetivo:** mensagens · venda · alcance · confiança
+   Rodada 2 (direção criativa): música, efeitos, como montar, voz e duração (com vídeo) ou estilo visual, tratamento da foto, estrutura e voz do cliente (só estático), sempre com a opção recomendada primeiro. Aceite respostas curtas como "a, carrossel e status, Instagram".
+   Com as respostas, mostre a **Ficha de produção** (tabela curta) e salve em `conteudo/AAAA-MM-DD/briefing-producao.md`. Sem resposta (tarefa agendada ou usuário ausente), siga as recomendações e declare isso no topo da entrega.
+4. **Briefing mínimo.** Se o `estado` mostrar briefing quase vazio, troque a pergunta de objetivo da rodada 1 por "o que você vende e para quem?". O resto, deduza do site, das fotos e das referências e declare como suposição.
 5. **Produza** seguindo o fluxo da squad (abaixo) e entregue no formato final.
 
 ## O que cada pacote entrega
@@ -60,9 +63,9 @@ Se não houver briefing, ou se faltar o essencial (o que vende, para quem, objet
 
 # Pedido mínimo: entregue mesmo assim
 
-O usuário quer mandar pouco e receber pronto. Não transforme o pedido em questionário.
+O usuário quer mandar pouco e receber pronto. O briefing de produção (passo 3) é a única rodada de perguntas: rápida, com opções e recomendação. Fora dela, não transforme o pedido em questionário.
 
-- **Só umas palavras** ("carrossel sobre laudo", "status da promoção"): use o `BRIEFING.md`, declare as suposições em 1 a 3 linhas no topo e siga. Pergunte só se não souber **o que a marca vende** ou se faltar um dado que não pode ser inventado (preço, condição, prazo).
+- **Só umas palavras** ("carrossel sobre laudo", "status da promoção"): faça o briefing de produção só com as perguntas que o pedido não respondeu, use o `BRIEFING.md` para o resto e declare as suposições na Ficha de produção. Dado que não pode ser inventado (preço, condição, prazo) vira `[PRECISA DE DADO]` ou CTA.
 - **Só fotos**: peça ao @produtor o `fotos` da pasta, olhe a folha de contato, defina a história que as fotos contam e produza carrossel + story/status + reel `fotos` a partir dos rascunhos.
 - **Pedido aberto ou "quero algo diferente"**: acione o @pesquisador antes.
 - Escolha o formato pela tabela da seção 7 do repertório e diga em uma linha por que escolheu.

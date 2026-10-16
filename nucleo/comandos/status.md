@@ -1,6 +1,8 @@
 ---
 description: Cria status do WhatsApp (imagem 9:16 e/ou video curto) sobre um tema ou oferta
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Status do WhatsApp sobre: {{pedido}}
 

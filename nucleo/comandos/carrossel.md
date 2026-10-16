@@ -1,6 +1,8 @@
 ---
 description: Cria um carrossel 4:5 (Instagram/Facebook, e PDF para LinkedIn se pedir) sobre um tema
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, estilo visual, tratamento da foto e estrutura, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Crie um carrossel 4:5 sobre: {{pedido}}
 

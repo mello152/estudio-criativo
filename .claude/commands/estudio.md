@@ -3,6 +3,9 @@ description: "Ponto de partida - manda fotos, referencias, links ou um pedido cu
 argument-hint: "[pedido, links ou caminho das fotos - pode ficar vazio]"
 ---
 
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
+
 Pedido do usuário (pode estar vazio, ser só um link, só fotos ou poucas palavras): $ARGUMENTS
 
 Siga exatamente o **"Começo de todo trabalho"** do estúdio:

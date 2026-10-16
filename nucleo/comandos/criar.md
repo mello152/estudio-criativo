@@ -4,7 +4,7 @@ description: Cria qualquer peca a partir de poucas palavras (carrossel, post, st
 
 Pedido (pode ser só umas palavras): {{pedido}}
 
-1. Não faça questionário. Use o `BRIEFING.md`, declare as suposições em até 3 linhas no topo e siga. Pergunte só se não souber o que a marca vende ou se faltar um dado que não pode ser inventado (preço, condição, prazo).
+1. Faça o **briefing de produção** (passo 3 do fluxo, `squad/BRIEFING-DE-PRODUCAO.md`) só com as perguntas que o pedido não respondeu. Use o `BRIEFING.md` para o resto e declare as suposições na Ficha de produção.
 2. Se o pedido não disser o formato, escolha pelo objetivo (veja "Escolha do formato" e o `REPERTORIO-CRIATIVO.md`) e diga em uma linha por quê.
 3. Se houver arquivos em `entrada/fotos/` ou o pedido citar fotos, comece pelo `fotos`.
 4. Siga o fluxo da squad até o @produtor renderizar e o @critico aprovar a folha de contato.

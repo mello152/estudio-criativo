@@ -1,6 +1,8 @@
 ---
 description: Cria um post unico (imagem) para feed - Instagram, Facebook ou LinkedIn
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, estilo visual, tratamento da foto e estrutura, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Post único sobre: {{pedido}}
 

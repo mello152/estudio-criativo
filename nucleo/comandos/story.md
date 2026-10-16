@@ -1,6 +1,8 @@
 ---
 description: Cria uma sequencia de stories (Instagram/Facebook) com interacao (enquete, perguntas, quiz ou link)
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, estilo visual, tratamento da foto e estrutura, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Sequência de stories sobre: {{pedido}}
 

@@ -1,6 +1,8 @@
 ---
 description: Cria conteudo mostrando um site, sistema ou repositorio do GitHub (portfolio ou cliente) - informe a URL
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Crie um pacote de conteúdo mostrando este projeto: {{pedido}}
 

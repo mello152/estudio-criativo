@@ -1,6 +1,8 @@
 ---
 description: Cria conteudo so a partir das fotos do cliente (carrossel + story/status + reel) - informe a pasta e, se quiser, o objetivo
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Fotos e observações: {{pedido}}
 (Se não vier uma pasta, use `entrada/fotos/`.)

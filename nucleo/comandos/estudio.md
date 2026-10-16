@@ -2,6 +2,8 @@
 description: Ponto de partida - manda fotos, referencias, links ou um pedido curto e a squad pergunta se voce quer pacote diario, semanal ou uma peca
 argument-hint: "[pedido, links ou caminho das fotos - pode ficar vazio]"
 ---
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
 
 Pedido do usuário (pode estar vazio, ser só um link, só fotos ou poucas palavras): {{pedido}}
 

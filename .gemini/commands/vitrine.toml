@@ -2,6 +2,9 @@ description = "Cria conteudo mostrando um site, sistema ou repositorio do GitHub
 prompt = '''
 Antes de tudo, siga o "Começo de todo trabalho" do estúdio (cliente → `estado` → o que veio na mensagem → pacote e peças, se ainda não estiverem claros).
 
+**Antes de produzir:** faça o briefing de produção (`squad/BRIEFING-DE-PRODUCAO.md`): onde vai ser postado, objetivo, música, efeitos, como montar, voz e duração, com a opção recomendada primeiro. Pule só o que este pedido já respondeu. Mostre a Ficha de produção e então siga.
+
+
 Crie um pacote de conteúdo mostrando este projeto: {{args}}
 
 1. Se for um site, peça ao @produtor para usar `capturar`. Se for um repositório do GitHub ou uma pasta, use `repo` (e capture o site do projeto, se houver).
