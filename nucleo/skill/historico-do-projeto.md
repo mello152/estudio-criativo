@@ -46,6 +46,8 @@
    - O crítico sugeriu a etiqueta "VENDO O MEU" e foi vetado (repete o "Tô vendendo…" reprovado).
    - Checar as faixas do Status em resolução cheia pegou uma linha quebrada invadindo os 320 px de baixo.
 
+9. **v4.1 (16/10/2026) — plugin do Claude Code e repositórios do Felpborges** — o estúdio virou plugin com marketplace no próprio repositório (`claude plugin marketplace add mello152/estudio-criativo`), com modo projeto (`<projeto>/estudio/`), 15 comandos e 5 agentes; carrossel vivo como opção própria no briefing; masterização para celular (grave de 66–91% para 37–52%); comandos `copy` (linter anti-IA PT-BR, MIT), `ritmo` (movimento medido) e `miniatura`; loop de qualidade com três críticos (adaptado do loop-de-design, MIT). Detalhes em `claude/repositorios-felpborges-e-plugin.md`.
+
 ### Copy atual da Oroch (Status)
 
 | Tela | Texto |
@@ -70,6 +72,7 @@
 11. **Fale a língua do comprador do produto**: veja como o fabricante e a imprensa posicionam o produto. Oroch = picape de lazer e família → "bagagem, viagem, lazer", não "carga".
 12. **Trilha não se repete**: escolha o estilo pelo comprador e passe os 2 últimos em `evitar`. Som em alta do Instagram/TikTok é escolhido no app, nunca baixado para o arquivo.
 13. **Briefing de produção sempre (pedido do usuário, 16/10/2026)**: antes de todo criativo, perguntar pacote, peças, onde vai ser postado, objetivo, música, efeitos, como montar e voz/duração, com a recomendação primeiro. Ver `BRIEFING-DE-PRODUCAO.md`.
+14. **Trilha precisa soar no celular**: grave dominante some no alto-falante do telefone; o motor masteriza para celular.
 
 ### Copy aprovada do Fastback (exemplo de referência)
 
