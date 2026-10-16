@@ -4,9 +4,11 @@
  *      <script>slide({foto, kf:[[t,cx,cy,zoom]...], soco:{t,volta,cx,cy}, mk:[{p:[x,y],l,dx,dy,lado,b}], texto, sons, extra:{html,seek}})</script>
  * Dá: câmera por quadros-chave, soco de câmera (antecipa/rajada/assenta), placas desfocadas que seguem a câmera,
  * marcadores que carimbam na batida e respeitam margem/contador, traço de luz de transição (fora da tela em t=0 e t=6),
+ * carimbo(t, tBatida) com auge no quadro da batida, etiquetas presas acima de TETO_TEXTO (não cobrem o título),
  * rodapé "arrasta pro lado →" (rodape:false no último), grão em loop exato. */
 const W = 1080, H = 1350, VH = 1000, B = 0.5, DUR = 6.0;
 const AMARELO = '#F5C518';
+const TETO_TEXTO = window.TETO_TEXTO || 810;   // topo do bloco de título mais alto (3 linhas de 100 px)
 // window.FOTOS = {nome: {src, w, h, placas: [[x, y, w, h], ...]}} — defina ANTES de incluir este arquivo
 const FOTOS = window.FOTOS || {};
 
@@ -22,12 +24,16 @@ function camera(t, kf) {
 
 // soco de câmera: antecipa (recua 2%), rajada de 3 quadros com blur, assenta; volta ao repouso a partir de "volta"
 function soco(t, p, volta) {
-  if (p == null || t < p - 0.3) return [1, 0];
-  if (t < p) return [1 - 0.02 * V.ease.sai((t - p + 0.3) / 0.3), 0];
-  if (t < p + 0.1) return [V.lerp(0.98, 1.09, (t - p) / 0.1), 3];
-  if (t < volta) return [V.lerp(1.09, 1.07, V.ease.sai((t - p - 0.1) / 0.5)), 0];
-  return [V.lerp(1.07, 1, V.ease.entraSai((t - volta) / 0.8)), 0];
+  // pico exatamente na batida p: antecipa (recua 3%) de p-0.4 a p-0.1, rajada de 3 quadros com blur até p, assenta
+  if (p == null || t < p - 0.4) return [1, 0];
+  if (t < p - 0.1) return [1 - 0.03 * V.ease.sai((t - p + 0.4) / 0.3), 0];
+  if (t < p) return [V.lerp(0.97, 1.13, (t - p + 0.1) / 0.1), 3];
+  if (t < volta) return [V.lerp(1.13, 1.09, V.ease.sai((t - p) / 0.5)), 0];
+  return [V.lerp(1.09, 1, V.ease.entraSai((t - volta) / 0.8)), 0];
 }
+
+// carimbo com o auge exatamente no quadro da batida (começa 0,1 s antes)
+function carimbo(t, tb, dur = 0.22) { const a = t - tb + 0.1; return a > 0 && a < dur ? Math.sin(Math.PI * a / dur) : 0; }
 
 // desenha a foto com câmera e devolve a função que leva coordenadas da foto para a tela
 function foto(el, nome, cx, cy, z, desfoque, extraFiltro) {
@@ -54,13 +60,13 @@ function montarFoto(nome) {
 // marcador: ponto que carimba na batida "b" e brilha quando a luz passa; etiqueta presa à área segura
 function marcador(el, mapa, m, t, luzX) {
   const [x, y] = mapa(m.p[0], m.p[1]);
-  const a = t - m.b * B, sq = a > 0 && a < 0.2 ? Math.sin(Math.PI * a / 0.2) : 0;
+  const sq = carimbo(t, m.b * B, 0.2);
   const brilho = Math.max(0, 1 - Math.abs(luzX - x) / 220);
   const lab = el.querySelector('.lab'), largura = lab.offsetWidth;
   let lx = x + m.dx, ly = y + m.dy;
   let left = m.lado === 'e' ? lx - largura : lx;
   left = Math.min(W - 72 - largura, Math.max(72, left));
-  let top = Math.max(72, Math.min(VH - 80, ly - 32));
+  let top = Math.max(72, Math.min(TETO_TEXTO - 70, ly - 32));   // etiqueta nunca desce até o título
   if (left + largura > W - 260 && top < 160) top = 160;          // longe do contador "1/5"
   const cxl = left + largura / 2, cyl = top + 32;
   const ang = Math.atan2(cyl - y, cxl - x), len = Math.hypot(cxl - x, cyl - y);
@@ -73,8 +79,8 @@ function marcador(el, mapa, m, t, luzX) {
 // traço de luz: cruza no começo (entra pela esquerda) e no fim (sai pela direita); fora da tela no quadro 0 e no fim
 function luz(el, t) {
   let x = -600;
-  if (t < 0.6) x = V.lerp(-500, 1500, V.ease.entraSai(t / 0.6));
-  else if (t >= 5.0 && t < 5.6) x = V.lerp(-500, 1500, V.ease.entraSai((t - 5.0) / 0.6));
+  if (t < 1.0) x = V.lerp(-500, 1500, V.ease.entraSai(t / 1.0));
+  else if (t >= 4.6 && t < 5.2) x = V.lerp(-500, 1500, V.ease.entraSai((t - 4.6) / 0.6));
   el.style.left = x + 'px';
   return x;
 }
