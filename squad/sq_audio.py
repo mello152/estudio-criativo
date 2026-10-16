@@ -756,15 +756,60 @@ def sintetizar(saida, duracao, bpm, seed, eventos, ffmpeg="ffmpeg", tom=None, dr
     return info
 
 
-def _gravar(mix, saida, ffmpeg):
-    """Grava WAV estereo e normaliza para -14 LUFS com pico em -1 dBTP."""
+def bandas(mix):
+    """Parte da energia em grave (<120 Hz), médio e agudo (>2 kHz)."""
+    m = mix.mean(axis=1) if mix.ndim == 2 else mix
+    X = np.abs(np.fft.rfft(m)) ** 2
+    f = np.fft.rfftfreq(len(m), 1 / SR)
+    tot = X.sum() + 1e-12
+    return {"grave": float(X[f < 120].sum() / tot), "medio": float(X[(f >= 120) & (f < 2000)].sum() / tot),
+            "agudo": float(X[f >= 2000].sum() / tot)}
+
+
+def masterizar_celular(mix, alvo_grave=0.25):
+    """O alto-falante do celular quase não toca abaixo de 120 Hz. Grave dominante = música fraca e abafada no
+    telefone, mesmo a -14 LUFS. Aqui: corta subsônico, traz o grave para ~25% da energia e soma harmônicos do
+    baixo (saturação filtrada acima de 120 Hz) para o grave continuar "existindo" no celular.
+    Referência de equilíbrio: perícia do criador-de-carrosseis-simples (Felipe Borges), grave ~17% e agudo ~3,5%."""
+    antes = bandas(mix)
+    if antes["grave"] <= alvo_grave + 0.05:
+        return mix, antes, antes
+    X = np.fft.rfft(mix, axis=0)
+    f = np.fft.rfftfreq(len(mix), 1 / SR)[:, None]
+    passa_alta = 1 / np.sqrt(1 + (30 / np.maximum(f, 1e-3)) ** 6)       # corta < 30 Hz
+    grave = 1 / np.sqrt(1 + (f / 120) ** 4)                               # faixa < 120 Hz
+    ganho = np.sqrt(alvo_grave * (1 - antes["grave"]) / ((1 - alvo_grave) * antes["grave"]))
+    H = passa_alta * (grave * ganho + (1 - grave))
+    baixo_original = np.fft.irfft(X * grave, n=len(mix), axis=0)
+    y = np.fft.irfft(X * H, n=len(mix), axis=0)
+    # harmônicos do baixo: satura e guarda só o que fica acima de 120 Hz (o celular toca isso)
+    sat = np.tanh(baixo_original * 4.0)
+    S = np.fft.rfft(sat, axis=0)
+    harm = np.fft.irfft(S * (1 - grave) * (1 / np.sqrt(1 + (f / 1500) ** 4)), n=len(mix), axis=0)
+    y = y + harm * 0.18 * (np.abs(y).max() / (np.abs(harm).max() + 1e-9))
+    depois = bandas(y)
+    if depois["agudo"] > 0.12:  # chimbal e harmônicos não podem ficar estridentes
+        Y = np.fft.rfft(y, axis=0)
+        alvo = 0.10
+        g = np.sqrt(alvo * (1 - depois["agudo"]) / ((1 - alvo) * depois["agudo"]))
+        prat = 1 / np.sqrt(1 + (2000 / np.maximum(f, 1e-3)) ** 4)          # faixa > 2 kHz
+        y = np.fft.irfft(Y * (prat * g + (1 - prat)), n=len(y), axis=0)
+    y /= max(1e-6, np.abs(y).max()) / 0.9
+    return y, antes, bandas(y)
+
+
+def _gravar(mix, saida, ffmpeg, celular=True):
+    """Grava WAV estéreo, masteriza para celular e normaliza para -14 LUFS com pico em -1 dBTP."""
+    if celular:
+        mix, _, _ = masterizar_celular(mix)
     bruto = saida + ".bruto.wav"
     with wave.open(bruto, "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", bruto, "-af", "loudnorm=I=-14:TP=-1:LRA=11",
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", bruto, "-af",
+                    "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false",
                     "-ar", str(SR), "-ac", "2", saida], check=True)
     os.remove(bruto)
 

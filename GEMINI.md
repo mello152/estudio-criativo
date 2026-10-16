@@ -20,7 +20,7 @@ O usuário trabalha mandando pouco: **fotos de referência, fotos da marca, link
 3. **Briefing de produção — sempre, antes de qualquer criativo** (regra do usuário; detalhes e opções em `squad/BRIEFING-DE-PRODUCAO.md`). Pergunte de forma profissional: opções objetivas, a recomendação da squad em primeiro lugar com o motivo, e espere a resposta. Pule só o que o pedido já respondeu explicitamente; nunca pule a rodada por ser pedido rápido ou teste.
    Pergunte numa mensagem curta, em no máximo 2 rodadas, e **espere a resposta** antes de produzir. Exemplo da rodada 1:
    > **1. Pacote:** (a) Diário · (b) Semanal · (c) Só uma peça
-   > **2. Peças** (várias): Imagem/post · Carrossel · Reels/TikTok · Story · Status do WhatsApp
+   > **2. Peças** (várias): Post ou carrossel estático · Carrossel vivo · Reels/TikTok · Story · Status do WhatsApp
    > **3. Onde vai ser postado** (várias): Instagram · TikTok · Status do WhatsApp · Facebook/LinkedIn
    > **4. Objetivo:** mensagens · venda · alcance · confiança
    Rodada 2 (direção criativa): música, efeitos, como montar, voz e duração (com vídeo) ou estilo visual, tratamento da foto, estrutura e voz do cliente (só estático), sempre com a opção recomendada primeiro. Aceite respostas curtas como "a, carrossel e status, Instagram".

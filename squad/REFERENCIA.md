@@ -300,6 +300,18 @@ Regras completas, contrato do HTML e fluxo em `CARROSSEL-VIVO.md`. Resumo: cada 
 ```
 Com `"somente_previa": true` gera só capas, folhas por batida e portões (rápido, para revisar antes do vídeo).
 
+## copy — linter de texto de IA (PT-BR)
+
+`{"arquivos": ["conteudo/.../carrossel.json", "conteudo/.../legendas.md"], "texto": "linha avulsa"}` → nota 0–5 por arquivo (5 = limpo) e cada achado: vocabulário de IA ("incrível", "jornada", "imperdível"), construções ("não é só X, é Y"), travessões em série, regra de três de qualidades e prova suspeita ("mais de 500 clientes", "nota 4,9"). Catálogo do `super-copy` (pipeline-de-sites, Felipe Borges, MIT) em `ferramentas/`. Em HTML que desenha o texto por JavaScript (reel premium, carrossel vivo), rode no storyboard e na legenda.
+
+## ritmo — movimento medido
+
+`{"video": "conteudo/.../reel.mp4", "bpm": 100}` → cortes a até 2 quadros da batida (meta ≥ 70%), quase-parada (25–60%), amplitude rajada × calma (≥ 3), picos e maior trecho sem nada novo (≤ 4 s). Metas são hipóteses de qualidade (perícia de showreel), não regra de algoritmo.
+
+## miniatura — teste de leitura
+
+`{"slides": ["...slide-01.png", "...slide-02.png"], "vizinhos": ["capas antigas do perfil"]}` → folha com a capa a 128 px no meio da grade do perfil e cada slide a 390 px como no feed.
+
 ## gemini — música, voz, vídeo de fundo e 2ª opinião
 
 Usa o SDK `google-genai` e a `GEMINI_API_KEY` do `.env`. Campo `acao`:

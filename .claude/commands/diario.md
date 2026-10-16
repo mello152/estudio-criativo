@@ -12,7 +12,7 @@ Crie o pacote de conteúdo de hoje para este projeto. Observações do usuário 
 1. Leia o `BRIEFING.md` e o `marca/marca.json`. Se faltar o essencial, pergunte (no máximo 3 perguntas) ou siga com suposições declaradas.
 2. Consulte `historico` (e `conteudo/calendario-AAAA-Www.md`, se existir) e escolha pilar, tema, formato e receita de reel que não repitam os últimos dias.
 3. Siga o fluxo da squad: @redator → @diretor-de-arte → @critico → @produtor → @critico (revisão visual).
-4. Se eu não disse quais peças, pergunte (Imagem/post · Carrossel · Reels/TikTok · Story · Status do WhatsApp). Sem resposta, o padrão é:
+4. Se eu não disse quais peças, pergunte (Post ou carrossel estático · Carrossel vivo · Reels/TikTok · Story · Status do WhatsApp). Sem resposta, o padrão é:
    - um reels 9:16 de 15 a 30 s (Instagram, TikTok, Shorts, Facebook e Status do WhatsApp);
    - um carrossel 4:5 **ou** um post único (alterne com o dia anterior);
    - 2 a 4 stories/status 9:16 (um com enquete);

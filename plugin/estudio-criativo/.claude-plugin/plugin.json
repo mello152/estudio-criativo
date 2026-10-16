@@ -1,0 +1,21 @@
+{
+  "name": "estudio-criativo",
+  "description": "Estúdio de conteúdo para redes sociais em português: briefing de produção, copy com crítica e nota, carrossel, post, story, Status do WhatsApp, reels e carrossel vivo prontos (PNG, PDF, MP4) com trilha própria, Gemini (Lyria, voz, Veo) e portões de qualidade.",
+  "version": "4.1.0",
+  "author": {
+    "name": "André Mello"
+  },
+  "repository": "https://github.com/mello152/estudio-criativo",
+  "keywords": [
+    "marketing",
+    "social media",
+    "instagram",
+    "reels",
+    "carrossel",
+    "whatsapp",
+    "pt-br"
+  ],
+  "skills": [
+    "."
+  ]
+}

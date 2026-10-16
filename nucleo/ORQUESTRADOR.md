@@ -19,12 +19,12 @@ O usuário trabalha mandando pouco: **fotos de referência, fotos da marca, link
    - **links**: site da marca → `capturar` (telas reais, cores, textos); perfil/post de referência ou concorrente → @pesquisador; repositório → `repo`. Salve os links em `entrada/links.txt`.
 3. **Briefing de produção — sempre, antes de qualquer criativo** (regra do usuário; detalhes e opções em `squad/BRIEFING-DE-PRODUCAO.md`). Pergunte de forma profissional: opções objetivas, a recomendação da squad em primeiro lugar com o motivo, e espere a resposta. Pule só o que o pedido já respondeu explicitamente; nunca pule a rodada por ser pedido rápido ou teste.<!-- so:claude -->
    Use a ferramenta **AskUserQuestion**, em no máximo 2 rodadas de até 4 perguntas:
-   - **Rodada 1 — Entrega:** pacote (Diário · Semanal · Só uma peça); peças (`multiSelect`: Imagem/post · Carrossel · Reels/TikTok · Story + Status); **onde vai ser postado** (`multiSelect`: Instagram · TikTok · Status do WhatsApp · Facebook/LinkedIn); objetivo (Mensagens · Venda · Alcance · Confiança).
-   - **Rodada 2 — Direção criativa:** com vídeo → **música** (estilo recomendado para o negócio · 2º estilo · Lyria/Gemini · som em alta escolhido no app), **efeitos** (Cinema · Dinâmico · Limpo · Premium com marcadores), **como montar** (Revelação no drop · Antes e depois · Tour de destaques · POV/bastidor), **voz e duração**. Só estático → estilo visual, tratamento da foto, estrutura e voz do cliente.
+   - **Rodada 1 — Entrega:** pacote (Diário · Semanal · Só uma peça); peças (`multiSelect`: Post ou carrossel estático · Carrossel vivo · Reels/TikTok · Story + Status); **onde vai ser postado** (`multiSelect`: Instagram · TikTok · Status do WhatsApp · Facebook/LinkedIn); objetivo (Mensagens · Venda · Alcance · Confiança).
+   - **Rodada 2 — Direção criativa:** com vídeo ou carrossel vivo → **música** (estilo recomendado para o negócio · 2º estilo · Lyria/Gemini · som em alta escolhido no app), **efeitos** (Cinema · Dinâmico · Limpo · Premium com marcadores), **como montar** (Revelação no drop · Antes e depois · Tour de destaques · POV/bastidor), **voz e duração**. Só estático → estilo visual, tratamento da foto, estrutura e voz do cliente.
    Marque a opção recomendada com "(Recomendado)" e ponha o motivo na descrição.<!-- /so --><!-- so:gemini -->
    Pergunte numa mensagem curta, em no máximo 2 rodadas, e **espere a resposta** antes de produzir. Exemplo da rodada 1:
    > **1. Pacote:** (a) Diário · (b) Semanal · (c) Só uma peça
-   > **2. Peças** (várias): Imagem/post · Carrossel · Reels/TikTok · Story · Status do WhatsApp
+   > **2. Peças** (várias): Post ou carrossel estático · Carrossel vivo · Reels/TikTok · Story · Status do WhatsApp
    > **3. Onde vai ser postado** (várias): Instagram · TikTok · Status do WhatsApp · Facebook/LinkedIn
    > **4. Objetivo:** mensagens · venda · alcance · confiança
    Rodada 2 (direção criativa): música, efeitos, como montar, voz e duração (com vídeo) ou estilo visual, tratamento da foto, estrutura e voz do cliente (só estático), sempre com a opção recomendada primeiro. Aceite respostas curtas como "a, carrossel e status, Instagram".<!-- /so -->

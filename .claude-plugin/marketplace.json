@@ -1,0 +1,14 @@
+{
+  "name": "estudio-criativo",
+  "description": "Estúdio criativo de André Mello para o Claude Code",
+  "owner": {
+    "name": "André Mello"
+  },
+  "plugins": [
+    {
+      "name": "estudio-criativo",
+      "source": "./plugin/estudio-criativo",
+      "description": "Criativos prontos para redes sociais (carrossel, reels, story, Status, carrossel vivo) com briefing, crítica com nota e motor próprio."
+    }
+  ]
+}

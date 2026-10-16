@@ -75,7 +75,8 @@ def _caminho(base, rel):
 
 
 def _pagina(pw, W, H, html):
-    nav = pw.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files"])
+    nav = pw.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--disable-gpu",
+                                    "--force-color-profile=srgb", "--hide-scrollbars"])  # render idêntico entre rodadas
     pg = nav.new_page(viewport={"width": W, "height": H})
     pg.goto("file://" + os.path.abspath(html))
     pg.wait_for_function("typeof window.seek === 'function' && (!window.pronto || window.pronto())", timeout=30000)
@@ -97,6 +98,7 @@ def _diff(a, b):
 
 
 def _checar_textos(itens, W, H, destaque):
+    minimo = 44 if H >= 1900 else 30  # 9:16: nada lido abaixo de 44 px; 4:5: 30 px
     problemas = []
     alvo = _rgb(destaque) if destaque else None
     for it in itens:
@@ -110,8 +112,8 @@ def _checar_textos(itens, W, H, destaque):
             cy1 = H + y1 if y1 <= 0 else y1
             if it["x1"] > cx0 and it["x0"] < cx1 and it["y1"] > cy0 and it["y0"] < cy1:
                 problemas.append(f"texto no canto do {canto} do Instagram: '{nome}'")
-        if it["px"] < 30:
-            problemas.append(f"texto pequeno demais para celular ({it['px']:.0f} px): '{nome}'")
+        if it["px"] < minimo:
+            problemas.append(f"texto pequeno demais para celular ({it['px']:.0f} px, mínimo {minimo}): '{nome}'")
         if alvo and sum(abs(a - b) for a, b in zip(_rgb(it["cor"]), alvo)) < 30 and it["px"] < 90:
             problemas.append(f"cor de destaque em texto de {it['px']:.0f} px (mínimo 90): '{nome}'")
     return sorted(set(problemas))
@@ -283,6 +285,11 @@ def carrossel_vivo(spec, base_dir="."):
             d_loop = _diff(q0, qfim)
             ult = [so for so in s["sons"] if float(so.get("batida", 0)) * beat > s["dur"] - 0.8]
             portoes["loop_imagem"] = {"ok": d_loop < 1.0, "diferenca_media": round(d_loop, 3)}
+            est = spec["slides"][i].get("estatico")
+            if est:  # o quadro 0 do vivo tem que ser o PNG estático aprovado
+                with open(_caminho(base_dir, est), "rb") as fe:
+                    d0 = _diff(q0, fe.read())
+                portoes["quadro0_igual_estatico"] = {"ok": d0 < 0.5, "diferenca_media": round(d0, 3)}
             portoes["sem_acerto_no_fim"] = {"ok": not ult, "sons_nos_ultimos_0_8s": ult}
 
             if spec.get("somente_previa"):
@@ -320,6 +327,12 @@ def carrossel_vivo(spec, base_dir="."):
                 a = _ler_wav(audios[i])
                 portoes["loop_som"] = _checar_emenda(a, os.path.join(pasta, "audio", f"{nome}-loop3x.wav"))
             lufs = _loudness(mp4) if audios[i] else None
+            from sq_ritmo import medir
+            r = medir(mp4, bpm)
+            portoes["algo_novo_a_cada_4s"] = {"ok": r["medidas"]["algo_novo_a_cada_4s"]["ok"],
+                                              "maior_vazio_s": r["medidas"]["algo_novo_a_cada_4s"]["maior_vazio_s"]}
+            avisos.append(f"ritmo: quase-parada {r['medidas']['quase_parada']['valor']:.0%}, "
+                          f"amplitude {r['medidas']['amplitude']['valor']}, picos {r['picos']}")
             info = subprocess.run([bin_ffmpeg().replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries",
                                    "stream=codec_name,width,height,pix_fmt:format=duration,size", "-of", "json", mp4],
                                   capture_output=True, text=True).stdout

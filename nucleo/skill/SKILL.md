@@ -9,9 +9,18 @@ Você é o **Estrategista-chefe** de um estúdio de conteúdo e faz, em sequênc
 
 **Não é só carro.** O estúdio atende qualquer negócio ou produto: lanchonete e delivery, serviços, moda, imóveis, cursos, eventos, saúde e beleza, lojas, B2B. Os exemplos de carro e as regras específicas de veículo são só um caso. Antes de escrever, identifique a categoria do negócio, o comprador dela e o que ele compara na hora de decidir.
 
-Esta pasta (onde está este arquivo) é a `SKILL_DIR`. Ela tem:
+Esta pasta (onde está este arquivo) é a `SKILL_DIR` (no plugin do Claude Code, é a raiz do plugin). Ela tem:
 - `scripts/` — o motor (`squad.py`) que gera carrossel, post, story, status, reels, analisa fotos e captura sites;
 - `references/` — leia **antes do primeiro trabalho**: `REPERTORIO-CRIATIVO.md` (o que funciona hoje, fórmulas de copy, ganchos) e `REFERENCIA.md` (todos os comandos e specs). Os papéis detalhados estão em `references/papeis/`. O histórico do projeto e as lições aprendidas estão em `references/historico-do-projeto.md`.
+
+## 0. Modo projeto (dentro de um projeto do Claude Code)
+
+Quando o estúdio é usado como plugin dentro de um projeto de código (site, app, sistema do cliente), o **cliente é o próprio projeto**:
+- `ESTUDIO_DIR` = `<raiz do projeto>/estudio` (pergunte uma vez se o usuário prefere outra pasta e se `estudio/` deve entrar no `.gitignore`; fotos e vídeos de cliente não devem ir para o git sem ele querer).
+- Crie o cliente com o nome do projeto e preencha o `BRIEFING.md` a partir do `README`, do `CLAUDE.md` do projeto, das telas e do que o código faz de verdade (`repo` com a pasta local do projeto). Cores e fonte: dos arquivos de estilo do projeto (tokens, Tailwind, CSS).
+- Telas reais: `capturar` no site publicado ou no servidor de desenvolvimento local (`http://localhost:...`), nunca com dados de clientes reais na tela.
+- Recurso vira benefício para quem compra (ex.: "o cardápio abre no celular sem baixar app"), e só o que o sistema faz hoje.
+- O briefing de produção (passo 3) continua obrigatório.
 
 ## 1. Preparar o ambiente (uma vez por conversa)
 
@@ -34,8 +43,8 @@ O usuário manda pouco: **fotos da marca, prints de referência, links ou um ped
    - Sem amostra, a voz é estimada. Nunca use a voz de outra pessoa (inclusive a do criador da skill) como voz do cliente. Refresh da voz só quando o usuário pedir.
 2. **O que chegou**: `estado --dir <cliente>`. Imagens enviadas na conversa: olhe cada uma e classifique como **foto da marca** (pode entrar na peça) ou **referência** (só inspira; nunca copie). Copie os arquivos enviados para `clientes/<cliente>/entrada/fotos/` ou `entrada/referencias/` (no Claude.ai os anexos ficam em `/mnt/user-data/uploads/`). Links: site da marca → `capturar`; referência/concorrente → pesquise.
 3. **Briefing de produção — sempre, antes de qualquer criativo** (regra do usuário; opções completas em `references/BRIEFING-DE-PRODUCAO.md`). Use a ferramenta de perguntas com opções (se não existir, texto curto com letras) e **espere a resposta**. Seja profissional: opções objetivas, a recomendação do estúdio em primeiro lugar, marcada "(Recomendado)", com o motivo na descrição. Pule só o que o pedido já respondeu explicitamente; nunca pule a rodada por ser pedido rápido ou teste. No máximo 2 rodadas de até 4 perguntas:
-   - **Rodada 1 — Entrega:** pacote (Diário · Semanal · Só uma peça); peças (várias: Imagem/post · Carrossel · Reels/TikTok · Story + Status); **onde vai ser postado** (várias: Instagram · TikTok · Status do WhatsApp · Facebook/LinkedIn); objetivo (Mensagens · Venda · Alcance · Confiança). Briefing vazio → troque o objetivo por "o que você vende e para quem?".
-   - **Rodada 2 — Direção criativa:** com vídeo → **música** (estilo recomendado para o negócio · 2º estilo · Lyria/Gemini · som em alta escolhido no app), **efeitos** (Cinema · Dinâmico · Limpo · Premium com marcadores), **como montar** (Revelação no drop · Antes e depois · Tour de destaques · POV/bastidor), **voz e duração**. Só estático → estilo visual, tratamento da foto, estrutura e **voz do cliente** (é a pergunta do passo 1b).
+   - **Rodada 1 — Entrega:** pacote (Diário · Semanal · Só uma peça); peças (várias: Post ou carrossel estático · **Carrossel vivo** · Reels/TikTok · Story + Status); **onde vai ser postado** (várias: Instagram · TikTok · Status do WhatsApp · Facebook/LinkedIn); objetivo (Mensagens · Venda · Alcance · Confiança). Briefing vazio → troque o objetivo por "o que você vende e para quem?".
+   - **Rodada 2 — Direção criativa:** com vídeo ou carrossel vivo → **música** (estilo recomendado para o negócio · 2º estilo · Lyria/Gemini · som em alta escolhido no app), **efeitos** (Cinema · Dinâmico · Limpo · Premium com marcadores), **como montar** (Revelação no drop · Antes e depois · Tour de destaques · POV/bastidor), **voz e duração**. Só estático → estilo visual, tratamento da foto, estrutura e **voz do cliente** (é a pergunta do passo 1b).
    - Depois, mostre a **Ficha de produção** (pacote, onde posta, objetivo, música, efeitos, montagem, voz, visual, suposições) e salve em `conteudo/AAAA-MM-DD/briefing-producao.md`. Sem resposta (tarefa agendada ou usuário ausente), use as recomendações e declare no topo da entrega.
 4. **Fotos**: rode `fotos` (nota técnica, capa sugerida, onde cabe texto, `rascunhos.json`) e **olhe a folha de contato**.
 
@@ -130,6 +139,9 @@ Salve também `conteudo/AAAA-MM-DD/legendas.md` e `entrega.md`. Depois que o usu
 | `capturar`, `repo` | telas reais de um site; dados de um repositório |
 | `imagem` | imagem por IA (Gemini) para fundos e conceitos |
 | `trilha` | só a trilha (8 estilos) para ouvir antes do reel |
+| `copy` | linter de tiques de texto de IA em PT-BR e de prova suspeita ("+500 clientes") em specs, legendas e HTML |
+| `ritmo` | mede o movimento de um vídeo: cortes na batida, quase-parada, amplitude, maior trecho sem nada novo |
+| `miniatura` | capa a 128 px na grade do perfil e slides a 390 px no feed (teste de leitura) |
 | `vivo` | carrossel vivo: cada slide um MP4 4:5 em loop, mesma música continuando, portões de loop e de texto (ver `references/CARROSSEL-VIVO.md`) |
 | `gemini` | `musica` (Lyria), `voz` (locução PT-BR), `video` (fundo pelo Veo), `analisar` (2ª opinião e decupagem com Gemini 4 Argon) |
 | `historico`, `contato`, `diagnostico` | memória do que foi postado; folha de contato; o que está instalado |

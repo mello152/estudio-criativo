@@ -1,6 +1,6 @@
 /* vivo-base.js — utilitários de movimento para slides "vivos" (carrossel vivo e reel premium em HTML).
  * Tudo é função pura do tempo: nada de setTimeout, requestAnimationFrame ou Math.random.
- * Inclua com <script src="../../../../squad/modelos/vivo-base.js"></script> (caminho relativo ao slide).
+ * Copie este arquivo para a pasta dos slides e inclua com <script src="vivo-base.js"></script>.
  *
  * O slide define:
  *   window.VIVO = {bpm: 120, compassos: 2, sons: [{batida: 0, som: "impacto"}, ...]}

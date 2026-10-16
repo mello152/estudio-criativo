@@ -16,6 +16,9 @@ Subcomandos (todos aceitam --params '<json>' ou --spec arquivo.json, e imprimem 
   contato    gera folha de contato de um video ou de uma pasta de imagens
   historico  registra/lista o que ja foi publicado (para variar formatos e receitas)
   trilha     gera so a trilha (8 estilos) para ouvir antes do reel
+  miniatura  teste de leitura: capa a 128 px na grade do perfil e slides a 390 px no feed
+  ritmo      mede o movimento de um video: cortes na batida, quase-parada, amplitude, algo novo a cada 4 s
+  copy       linter anti-texto-de-IA em PT-BR (specs, legendas, HTML)
   vivo       carrossel vivo: cada slide um MP4 em loop sem emenda, com a mesma musica continuando
   gemini     Gemini: musica (Lyria), voz (TTS), video de fundo (Veo), analisar (critica/decupagem com Gemini 4 Argon)
 
@@ -37,7 +40,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("comando", choices=["estado", "clientes", "novo_cliente", "imagem", "capturar", "repo", "arte",
                                         "pacote", "fotos", "reel", "contato", "historico", "diagnostico",
-                                        "trilha", "gemini", "vivo"])
+                                        "trilha", "gemini", "vivo", "copy", "ritmo", "miniatura"])
     ap.add_argument("--params", help="parametros em JSON")
     ap.add_argument("--spec", help="arquivo JSON com os parametros")
     ap.add_argument("--dir", default=".", help="pasta do projeto (padrao: atual)")
@@ -90,6 +93,15 @@ def main():
         elif args.comando == "trilha":
             from sq_audio import trilha_cmd
             emitir(trilha_cmd(p, base))
+        elif args.comando == "miniatura":
+            from sq_miniatura import miniatura_cmd
+            emitir(miniatura_cmd(p, base))
+        elif args.comando == "ritmo":
+            from sq_ritmo import ritmo_cmd
+            emitir(ritmo_cmd(p, base))
+        elif args.comando == "copy":
+            from sq_copy import copy_cmd
+            emitir(copy_cmd(p, base))
         elif args.comando == "vivo":
             from sq_vivo import carrossel_vivo
             emitir(carrossel_vivo(p, base))

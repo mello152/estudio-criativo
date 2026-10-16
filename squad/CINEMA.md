@@ -24,6 +24,26 @@ Guia para reel "premium" (produto de destaque, lançamento, carro). Vale para o 
 8. **Texto mínimo e grande**, dentro da área segura (sem nada nos 220 px de cima e nos 320 px de baixo do Status).
 9. **Fechar com o produto parado**, nítido, e o CTA. Movimento demais no fim atrapalha a leitura.
 
+## 2b. Física e ritmo medidos (do método de perícia do showreel-interface)
+
+Ideias tiradas da perícia de um showreel profissional feita no repositório showreel-interface (Felipe Borges); texto e código nossos.
+
+**Seis leis de física para qualquer movimento:**
+1. **Antecipação → rajada → assentamento**: entra devagar (6–8 quadros), passa rápido (2–3 quadros), assenta longo (10–12 quadros). A rajada é curta; o assentamento é longo.
+2. **Motion blur só na rajada**: parado e lento são nítidos; só o que cruza mais que a própria largura por quadro borra (1 a 3 elementos por vídeo).
+3. **Continuidade de vetor**: o que entra na cena nova entra na direção em que a velha saiu.
+4. **O elemento vira a transição**: não existe "camada de transição"; uma coisa da cena muda de papel (o card vira a tela, a palavra vira risco).
+5. **Deriva só nas pausas**: no máximo 3% de escala durante a leitura; fora delas, parado é parado.
+6. **O soco pousa na batida** (até 2 quadros) e o **drop recebe a maior mudança de enquadramento** do vídeo.
+
+**Arco por duração** (hook → pivô → capítulos → virada → assinatura): em 15 s cabem 2 capítulos, 1 drop e 1 soco; em 30 s, 3–4 capítulos.
+
+**Medir em vez de achar** (`ritmo`): cortes a até 2 quadros da batida (meta ≥ 70%), quase-parada entre 25% e 60% (as pausas de leitura), amplitude rajada × calma ≥ 3, e nada novo por mais de 4 s. O reel do Fastback aprovado pelo cliente mediu 88% na batida, mas 69% de quase-parada e um vazio de 4,1 s: a próxima versão ganha mais uma rajada no meio.
+
+**Tradução para a marca**: os dispositivos do vídeo (título, capítulo, prova, linha do tempo, anotação, assinatura) viram o átomo de interface que o público da marca já conhece (o botão do app do cliente, o cardápio, a vitrine do site). A identidade vem da interface real, não de um logo animado.
+
+**Regras de logo e marca** (ler o manual da marca antes de desenhar): tamanho mínimo e respiro do logo; numa transição o logo só sofre corte, fade, deslocamento e escala uniforme, nunca blur, rotação, distorção, recolor, sombra ou contorno; o movimento forte fica com os outros elementos. Fonte de marca com licença restrita só entra com aviso e versão livre junto. Marca de terceiros (Fiat, iFood, Instagram) não entra como logo animado na arte.
+
 ## 3. HyperFrames (HeyGen): o que levar
 
 `heygen-com/hyperframes`, licença Apache-2.0, aberto em 2026. É o mesmo princípio do nosso reel premium (HTML → MP4 determinístico), feito para agentes, com skills para Claude Code, Gemini CLI e OpenCode e um catálogo de 455 blocos e componentes. Uso no estúdio:

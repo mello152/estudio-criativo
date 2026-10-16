@@ -15,7 +15,7 @@ Regra do usuário (16/10/2026): **toda vez** que formos montar criativos, a squa
 | # | Pergunta | Tipo | Opções |
 |---|---|---|---|
 | 1 | Que pacote você quer? | uma | Diário · Semanal (calendário de 7 dias + produção) · Só uma peça |
-| 2 | Quais peças entram? | várias | Imagem/post · Carrossel · Reels/TikTok · Story + Status do WhatsApp |
+| 2 | Quais peças entram? | várias | Post ou carrossel estático · **Carrossel vivo** (cada slide um vídeo curto em loop, a música continua de um slide para o outro) · Reels/TikTok · Story + Status do WhatsApp |
 | 3 | Onde vai ser postado? | várias | Instagram (feed, Reels, Stories) · TikTok · Status do WhatsApp · Facebook / LinkedIn |
 | 4 | Qual é o objetivo principal? | uma | Mensagens no WhatsApp/DM · Venda de uma oferta · Alcance (gente nova) · Confiança/autoridade |
 
@@ -41,9 +41,9 @@ Se o briefing do cliente estiver vazio, troque a pergunta 4 por "O que você ven
 | 3 | **Estrutura** | Lista salvável · Mito x verdade / comparativo · Foto + legenda curta por tela · Pergunta/enquete para conversar |
 | 4 | **Voz do cliente** | Usar a voz confirmada · Montar agora (3 a 5 textos reais) · Seguir o tom do briefing (voz estimada) |
 
-### Se houver carrossel
+### Se houver carrossel vivo
 
-A 1ª pergunta da rodada 2 passa a ser **Carrossel estático ou vivo?**: Estático (imagens; mais rápido, bom para lista salvável) · **Vivo** (cada slide um vídeo curto em loop com a música continuando; para chamar atenção no feed, ver `CARROSSEL-VIVO.md`). Se for vivo, as perguntas de música e efeitos do vídeo valem para ele, e depois do briefing vem o **STORYBOARD por batida para aprovação** antes de qualquer código.
+O carrossel vivo é uma opção própria na rodada 1 (pedido do usuário, 16/10/2026). Se escolhido, as perguntas de **música, efeitos e como montar** do vídeo valem para ele, e a montagem oferece: **Revelação no drop** · **Linha de montagem** (algo atravessa a borda de um slide para o outro) · **Lista que se monta** (um item por batida) · **Antes e depois**. Depois do briefing vem o **STORYBOARD por batida para aprovação** antes de qualquer código (`CARROSSEL-VIVO.md`). Se o usuário quiser os dois, faça o estático primeiro, aprove, e o quadro 0 de cada vídeo é o PNG aprovado.
 
 Com vídeo **e** estático no mesmo pacote, use as 4 perguntas do vídeo e acrescente o estilo visual na Ficha como recomendação (o usuário corrige se quiser).
 Se a dúvida "foto da marca ou referência?" existir, ela entra no lugar da pergunta menos importante.

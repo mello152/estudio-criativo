@@ -10,5 +10,5 @@ Calendário da semana. Observações: {{pedido}}
 2. Defina 3 ou 4 pilares e distribua na semana: reels para atrair, carrossel para nutrir e ser salvo, stories/status para conversar e converter. Inclua pelo menos um conteúdo de conversão e um de prova real.
 3. Varie formato visual e receita (não repetir o mesmo dois dias seguidos).
 4. Para cada dia: data, pilar, formato e plataformas, ideia central, gancho, tipo de slide/receita do motor, CTA e o que o cliente precisa fotografar ou filmar.
-5. Se eu não disse quais peças entram, pergunte (Imagem/post · Carrossel · Reels/TikTok · Story · Status do WhatsApp).
+5. Se eu não disse quais peças entram, pergunte (Post ou carrossel estático · Carrossel vivo · Reels/TikTok · Story · Status do WhatsApp).
 6. Seja realista com a capacidade de produção do `BRIEFING.md`. Salve em `conteudo/calendario-AAAA-Www.md`, mostre o calendário e pergunte se produzo **todos os dias agora** ou **o primeiro dia** e o resto depois.

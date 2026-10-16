@@ -48,6 +48,23 @@ Regras que valem para todos:
 
 ---
 
+## 2b. Estrutura de carrossel que segura até o fim
+
+Ideia vinda do estudo de carrosséis do criador-de-carrosseis-simples (Felipe Borges); texto nosso.
+
+| Posição | Slide | Trabalho | Teste |
+|---|---|---|---|
+| **Capa** | 1 | criar um querer que a pessoa não tinha 5 s antes | o que ela quer agora? Se nada, é etiqueta, não capa |
+| **Segura** | 2 | pagar a promessa da capa e mostrar o mapa | faria sentido sob outra capa? Então não segura |
+| **Espinha** | 3 até a virada | cada slide responde o anterior e abre o próximo | dá para trocar dois slides de lugar? Então não é história (exceto lista declarada) |
+| **Ritmo** | todos | a forma muda de um slide para o outro (claro/escuro, cheio/vazio) | passando rápido, algo muda? |
+| **Virada** | penúltimo ou antepenúltimo | muda o sentido do que veio antes e parece diferente | qual slide vira o jogo? |
+| **Fecho** | último | a crença vira antes do pedido; o CTA continua a ideia | qual a única coisa a fazer agora? |
+
+Regras de copy de carrossel: uma ideia por frase (mediana até 10 palavras); a capa se escreve por último, com a linha mais forte; o slide 2 não repete a capa; cada slide tem uma **linha de print** (a que alguém mandaria para um amigo); **CTA = palavra-chave do tema + entregável** ("comenta LAUDO que eu mando o checklist de 3 itens"), nunca "segue para mais" (lista pura pode pedir salvar e enviar); um número real na capa ou no slide 2 quando existir.
+
+Teste de leitura: rode `miniatura` (capa a 128 px na grade do perfil, slides a 390 px no feed). Se o olho não para na capa, ela volta para o desenho.
+
 ## 3. Banco de ganchos (estruturas, não frases prontas)
 
 Adapte ao nicho e à prova real da marca. Nunca prometa o que o conteúdo não entrega.

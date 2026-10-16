@@ -14,7 +14,7 @@ Carrossel comum do Instagram em que **cada slide é um MP4 curto em loop**, com 
 
 - O slide é um HTML com `window.VIVO = {bpm, compassos, sons}` e `window.seek(t)`: **função pura do tempo**. O motor pede quadros fora de ordem (portão de determinismo).
 - Sem `setTimeout` nem `requestAnimationFrame`, sem estado de um quadro para o outro, ruído só com semente (`V.ruido`, `V.grao`), nunca `Math.random`.
-- Sem framework de vídeo: HTML + `squad/modelos/vivo-base.js` + Playwright + ffmpeg. HyperFrames e Remotion servem só como referência de ideias de efeito.
+- Sem framework de vídeo: HTML + `vivo-base.js` + Playwright + ffmpeg. **Copie** `squad/modelos/vivo-base.js` (no plugin: `scripts/modelos/vivo-base.js`) para a pasta dos slides e inclua com `<script src="vivo-base.js"></script>`: assim funciona igual no repositório, na skill e dentro de qualquer projeto. HyperFrames e Remotion servem só como referência de ideias de efeito.
 - `vivo-base.js` traz: easing (`V.ease.sai/entra/entraSai/volta`), mola (`V.mola`), peso (`V.queda` com quiques e `V.squash`, que estica e achata com volume constante), ritmo (`V.pulso`, `V.naBatida`), repouso para o loop (`V.repousoFinal`), grão com semente e texto que entra por palavra.
 
 ## As três regras do movimento
@@ -61,8 +61,27 @@ Saída: `slideN.mp4`, `slideN-capa.png` (quadro 0), `slideN-contato.png` (um qua
 
 Portões por slide: `textos` (margem 72 px, cantos do Instagram, mínimo 30 px, destaque ≥ 90 px), `loop_imagem` (quadro em t = duração igual ao quadro 0), `sem_acerto_no_fim`, `determinismo`, `loop_som`, `arquivo` (resolução, yuv420p, duração exata, −16 a −12 LUFS).
 
+## Do estático ao vivo
+
+- Quando o pacote tem os dois, **o estático vem primeiro** e é aprovado; o quadro 0 de cada vídeo é exatamente o PNG aprovado (`"estatico": "...png"` no slide: o motor exige diferença zero).
+- **A ordem de leitura vira a ordem do movimento**: o olho já tem um caminho no slide parado (número → nome → apoio → cartão → CTA); o vivo percorre esse caminho na grade, uma coisa por batida. É isso que faz o movimento servir à ideia em vez de enfeitar.
+- **Entradas que funcionam**: carimbo (escala com peso, achata no pouso), deslize com easing, máscara (o texto sobe de dentro de um recorte), fio que se desenha, letra por letra quando a ideia é "queimar", "digitar", "carimbar". Nunca só fade.
+- **Entre slides (linha de montagem)**: no fim do slide N algo sai pela borda direita e no começo do N+1 entra pela esquerda. Funciona com loop porque, no quadro 0 e no último, o objeto está **fora da tela** dos dois lados. Declare um whoosh nessa batida.
+- **Pelo menos 3 coisas se movendo ao mesmo tempo** em slide de impacto (fundo, meio, frente em velocidades diferentes = parallax), mas cada uma com função. Pergunta final: "o movimento serve à ideia do slide ou é enfeite?". Enfeite sai.
+
+## Armadilhas (cada uma custou uma rodada em quem já fez)
+
+Lições do criador-de-carrosseis-simples (Felipe Borges), conferidas e aplicadas aqui:
+1. **Nunca `will-change: transform`**: o Chrome reaproveita a textura numa escala antiga e o texto borra.
+2. Chrome com `--disable-gpu --force-color-profile=srgb` (o motor já usa): renders idênticos entre rodadas.
+3. Achatamento no pouso de uma palavra ao lado de outra: achate para um lado só (`transform-origin` no canto), com metade da força, ou come o espaço entre as palavras.
+4. O loop não fecha se algo ainda "respira" no último quadro: toda respiração termina antes do fim (`V.repousoFinal`).
+5. Por `file://`, `fetch` de JSON não funciona: dados vão dentro do HTML (ou sirva a pasta por HTTP).
+6. Som abafado no celular: o motor masteriza para celular (grave perto de 25–40% da energia, harmônicos do baixo acima de 120 Hz, agudo contido). Antes desta correção, nossas trilhas tinham 66–91% da energia abaixo de 120 Hz.
+
 ## O que o teste do motor mostrou (16/10/2026)
 
 - Os portões pegaram texto em cor de destaque com 44 px, texto no canto do contador, acerto sonoro em 3,75 s num slide de 4 s, loop de imagem que não fechava e um título que passava da margem quando pulsava.
 - A folha por batida pegou o que nenhum portão pega: o impacto visual caía em 0,77 s e o som na batida de 0,5 s.
 - 2 slides de 4 s renderizam em cerca de 30 s nesta máquina (quadros em JPEG).
+- Portões novos: `quadro0_igual_estatico` e `algo_novo_a_cada_4s` (medido com o `ritmo`).

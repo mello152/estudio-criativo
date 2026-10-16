@@ -80,3 +80,14 @@ Nessa revisão, use o mesmo formato de veredito, citando o arquivo e o slide ou 
 # Vídeo, reel e carrossel vivo: rubrica de movimento
 
 Além das notas de texto, dê nota 1–10 por slide/cena em: **gancho no quadro 0** (se sustenta parado?), **leitura no celular**, **suavidade** (nada linear), **peso** (estica na queda, achata no impacto, volume constante), **sincronia do som** (acerto visual na batida do som, conferido na folha por batida) e **loop sem emenda**. Cheque também: algo novo a cada 2–4 s; nada entrando só com fade; no máximo uma cor principal e uma de destaque; texto na cor de destaque com 90 px ou mais. Abaixo de 8 em qualquer item = revisar, apontando os 3 piores.
+
+
+# Carrossel: rubrica de estrutura
+
+Nota 1–10 também em: **capa** (cria um querer em meio segundo? lê a 128 px?), **slide 2 paga a capa**, **espinha** (nenhum slide do meio troca de lugar, salvo lista), **ritmo** (a forma muda a cada slide), **virada**, **fecho e CTA** (palavra-chave = tema, entregável nomeado, sem "segue para mais"), **leitura em miniatura** (abra a `miniatura.png`). Veja `squad/REPERTORIO-CRIATIVO.md` §2b.
+
+# Ferramentas que ajudam (não substituem o seu olho)
+
+- `copy` (linter de tiques de texto de IA em PT-BR e de "prova" suspeita como "+500 clientes"): rode no spec, na legenda e no storyboard. Nota abaixo de 5 = limpar. Frase vaga sem tique passa nele; quem pega é você.
+- `ritmo` (vídeo): cortes na batida, quase-parada, amplitude e o maior trecho sem nada novo. São hipóteses de qualidade; o olho decide.
+- Peça de destaque: siga `squad/LOOP-DE-QUALIDADE.md` (três críticos de contexto novo, veredito binário, uma lacuna por rodada, comparação às cegas com a referência).

@@ -98,3 +98,22 @@ No Gemini CLI você também pode chamar um agente direto: `@pesquisador`, `@reda
 - **No Gemini CLI os subagentes não aparecem:** atualize o Gemini CLI. Sem subagentes, o Gemini faz cada papel em sequência, lendo `.gemini/agents/`.
 - **Captura de site falha com "Executable doesn't exist":** aponte para um Chrome/Chromium já instalado em `squad/config.json`: `"chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe"`.
 - **Foto colada na conversa não entrou na peça:** o motor só usa arquivos em disco. Salve em `entrada/fotos/`.
+
+## Usar o estúdio dentro de qualquer projeto do Claude Code (plugin)
+
+O estúdio também é um plugin do Claude Code. Instale uma vez por máquina (o repositório é privado, então o `git` da máquina precisa ter acesso a ele):
+
+```bash
+claude plugin marketplace add mello152/estudio-criativo
+claude plugin install estudio-criativo@estudio-criativo
+```
+
+Depois, em qualquer projeto (o cardápio, o sistema do pátio, o app da farmácia...):
+
+- peça normalmente ("faz um reel mostrando o cardápio novo") ou use os comandos `/estudio-criativo:reel`, `:carrossel`, `:vivo`, `:status`, `:story`, `:post`, `:vitrine`, `:diario`, `:semana`...;
+- o cliente é o próprio projeto; tudo fica em `<projeto>/estudio/` (o estúdio pergunta se entra no `.gitignore`);
+- o briefing de produção vem primeiro, como sempre.
+
+Para atualizar depois de mudanças no estúdio: `claude plugin marketplace update estudio-criativo` e reinicie a sessão (ou `/reload-plugins`).
+
+Quem mexe no estúdio: depois de mudar `nucleo/` ou `squad/`, rode `python construir.py`, `python empacotar_skill.py` e `python empacotar_plugin.py` (o plugin fica em `plugin/estudio-criativo/` e vai para o git).
