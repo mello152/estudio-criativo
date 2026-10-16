@@ -156,6 +156,9 @@ def _trilha(spec, base, pasta, slides, bpm):
         info = sintetizar(completa, total + 2, bpm, int(spec.get("seed", 1)), eventos, ffmpeg=bin_ffmpeg(),
                           estilo=mus.get("estilo"), evitar=mus.get("evitar"), tom=mus.get("tom"))
     x = _ler_wav(completa)
+    pico = float(np.abs(x).max()) if len(x) else 0
+    if pico > 0.79:  # folga de 2 dB: o AAC passa do pico do WAV e estoura acima de 0 dBFS
+        x = x * (0.79 / pico)
     cruz = int(0.03 * SR)
     pedacos = []
     for i, s in enumerate(slides):
