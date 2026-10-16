@@ -26,7 +26,7 @@ Guia para reel "premium" (produto de destaque, lançamento, carro). Vale para o 
 
 ## 3. HyperFrames (HeyGen): o que levar
 
-`heygen-com/hyperframes`, licença Apache-2.0, aberto em março de 2026. É o mesmo princípio do nosso reel premium (HTML → MP4 determinístico), feito para agentes, com skills para Claude Code, Gemini CLI e OpenCode e um catálogo de 455 blocos e componentes. Uso no estúdio:
+`heygen-com/hyperframes`, licença Apache-2.0, aberto em 2026. É o mesmo princípio do nosso reel premium (HTML → MP4 determinístico), feito para agentes, com skills para Claude Code, Gemini CLI e OpenCode e um catálogo de 455 blocos e componentes. Uso no estúdio:
 
 - **Como biblioteca de efeitos**, não como motor novo: transições (`whip-pan-cut`, `zoom-through-transition`, `transitions-light`, `transitions-blur`), luz (`light-leak`, `organic-light-leak-overlay`, `light-sweep-pass`, `vfx-anamorphic-flare`, `lens-flare`), textura (`grain-overlay`, `warm-grain`), câmera (`camera-dolly-zoom`, `camera-shake`, `parallax-zoom`, `cinematic-zoom`), ritmo (`beat-accent`, `beat-freeze-cut`, `beat-pulse-background`), produto (`product-promo`, `product-turntable`), texto (`kinetic-type`, `caption-kinetic-slam`).
 - **Fluxo `music-to-video`**: analisa a batida da música uma vez e monta o vídeo em cima do grid. Bom para reel com trilha do Lyria.
