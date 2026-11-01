@@ -294,7 +294,8 @@ class Cena:
         self.p = paleta(reel.marca, self.estilo)
         l, t, r, b = SEGURO[(self.W, self.H)]
         self.L, self.T, self.R, self.B = l, t, self.W - r, self.H - b
-        self.u = self.W / 1080
+        # escala pelo menor lado: no 16:9 (paisagem) a largura inflava todos os textos
+        self.u = min(self.W, self.H) / 1080
         rng = random.Random(self.rng_seed)
         self.decor = d.get("decor") or rng.choice(["bolha", "pontos", "anel", "faixas"])
         self.lado = rng.choice([-1, 1])
@@ -726,7 +727,22 @@ def c_imagem(c, img, t, dur):
     dx = livre_x * (0.5 + 0.4 * c.lado * (prog(t, 0, dur) - 0.5))
     dy = livre_y * 0.4
     img.alpha_composite(base.crop((int(dx), int(dy), int(dx + cw), int(dy + ch))).resize((c.W, c.H), Image.BILINEAR))
-    if d.get("titulo") or d.get("texto"):
+    if (d.get("titulo") or d.get("texto")) and d.get("legenda") == "lateral":
+        # legenda em coluna a direita (bom no 16:9: a tela ocupa a esquerda inteira)
+        s = spring(t - 0.3, *MOLA["seca"])
+        w = int((c.R - c.L) * float(d.get("legenda_largura", 0.40)))
+        h = int((c.B - c.T) * 0.72)
+        x = c.R - w + (1 - s) * 700 * c.u
+        y = c.T + (c.B - c.T - h) / 2
+        colar(img, _ret(w, h, int(36 * c.u), c.p["fundo"] + (238,)), x, y)
+        pad = 48 * c.u
+        rid = "leg" if s > 0.98 else None
+        texto_fixo(img, c, d.get("titulo", ""), (x + pad, y + pad, w - 2 * pad, h * 0.50 - pad - 18 * c.u), c.ft,
+                   60 * c.u, tam_min=30, valinhar="base", rid=rid and rid + "t")
+        if d.get("texto"):
+            texto_fixo(img, c, d["texto"], (x + pad, y + h * 0.50 + 18 * c.u, w - 2 * pad, h * 0.50 - pad - 18 * c.u),
+                       c.fx, 40 * c.u, cor=c.p["suave"], tam_min=22, rid=rid and rid + "x")
+    elif d.get("titulo") or d.get("texto"):
         s = spring(t - 0.3, *MOLA["seca"])
         h = int(330 * c.u)
         w = int(c.R - c.L)

@@ -1,0 +1,20 @@
+{
+  "nome": "Talk Farma",
+  "handle": "Talk Farma",
+  "site": "oliveirasys.tech",
+  "contato": "oliveirasys.tech",
+  "logo": "marca/logo.png",
+  "cores": {
+    "fundo": "#0E1A16",
+    "superficie": "#17291F",
+    "texto": "#F4F7F6",
+    "texto_suave": "#A3B5AD",
+    "destaque": "#0B7A55",
+    "destaque_texto": "#FFFFFF",
+    "claro": "#F4F7F6",
+    "claro_texto": "#0E1A16"
+  },
+  "fonte_titulo": "Poppins-Bold",
+  "fonte_media": "Poppins-Medium",
+  "fonte_texto": "Poppins-Regular"
+}
