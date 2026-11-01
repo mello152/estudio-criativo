@@ -1,0 +1,89 @@
+{
+ "formato": "paisagem",
+ "seed": 53,
+ "estilo": "escuro",
+ "musica": {
+  "estilo": "house"
+ },
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "texto": "Quantos clientes ficaram *sem resposta* hoje?",
+   "etiqueta": "5/6 · GESTÃO",
+   "batidas": 7,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-painel-tabs.png",
+   "titulo": "Hoje, 7 dias ou 30 dias",
+   "texto": "Escolha o período e veja como o atendimento andou.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-painel-kpi1.png",
+   "titulo": "Quem está esperando resposta agora",
+   "texto": "Aguardando e em atendimento, sem abrir conversa por conversa.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-painel-kpi2.png",
+   "titulo": "Finalizados, tempo médio e receitas",
+   "texto": "O tempo médio de cada atendimento e quantas receitas foram validadas.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-grafico.png",
+   "titulo": "Mensagens por hora: IA e equipe",
+   "texto": "Veja os horários de pico e quanto a IA respondeu em cada um.",
+   "batidas": 14,
+   "legenda": "lateral",
+   "drop": true
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-equipe-painel.png",
+   "titulo": "Desempenho de cada atendente",
+   "texto": "Em andamento, finalizados e tempo médio de cada pessoa.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-contatos.png",
+   "titulo": "Contatos da farmácia organizados",
+   "texto": "Seus clientes do WhatsApp numa lista, fáceis de encontrar.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-equipe.png",
+   "titulo": "Cada pessoa com seu papel",
+   "texto": "Administrador, farmacêutico ou atendente: cada papel com o acesso certo.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Veja o painel por dentro",
+   "botao": "Pedir demonstração",
+   "contato": "oliveirasys.tech",
+   "batidas": 10,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "saida": "conteudo/2026-11-01/video5-gestao-computador.mp4"
+}

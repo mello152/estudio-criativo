@@ -1,0 +1,96 @@
+{
+ "formato": "paisagem",
+ "seed": 41,
+ "estilo": "escuro",
+ "musica": {
+  "estilo": "house"
+ },
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "texto": "A IA lê a receita, mas *nunca valida*.",
+   "etiqueta": "4/6 · RECEITAS",
+   "batidas": 7,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-jose-foto.png",
+   "titulo": "O cliente manda a foto da receita",
+   "texto": "O cliente manda a foto e a conversa vai para a fila Receitas.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-receita-dados.png",
+   "titulo": "A IA lê e organiza os dados",
+   "texto": "Medicamento, posologia, paciente, médico, CRM e data, prontos para conferir.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-receita-conf.png",
+   "titulo": "Mostra a confiança da leitura",
+   "texto": "Você vê o quanto a IA tem certeza do que leu.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-receita-alerta.png",
+   "titulo": "Alerta de controle especial",
+   "texto": "Quando a IA reconhece um medicamento da Portaria 344/98, ele aparece sinalizado.",
+   "batidas": 14,
+   "legenda": "lateral",
+   "drop": true
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-receita-validar.png",
+   "titulo": "Atendente não valida receita",
+   "texto": "Só farmacêutico ou administrador valida. Você define quem tem esse acesso.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-receita-check.png",
+   "titulo": "Confirme a retenção da via original",
+   "texto": "No controlado, só valida depois de marcar a retenção da via original.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "passos",
+   "titulo": "A IA nunca valida *sozinha*",
+   "passos": [
+    "Cliente manda a foto",
+    "IA lê e sinaliza",
+    "Farmacêutico confere",
+    "Valida ou recusa"
+   ],
+   "batidas": 12,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Veja uma receita sendo conferida",
+   "botao": "Pedir demonstração",
+   "contato": "oliveirasys.tech",
+   "batidas": 10,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "saida": "conteudo/2026-11-01/video4-receitas-computador.mp4"
+}

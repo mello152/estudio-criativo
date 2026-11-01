@@ -1,0 +1,89 @@
+{
+ "formato": "paisagem",
+ "seed": 23,
+ "estilo": "escuro",
+ "musica": {
+  "estilo": "house"
+ },
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "texto": "Receita, entrega e balcão no mesmo WhatsApp? *Cada um na sua fila*.",
+   "etiqueta": "2/6 · ATENDIMENTO",
+   "batidas": 7,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-inbox-filas.png",
+   "titulo": "Cada conversa tem sua fila",
+   "texto": "Abertos, Aguardando, Receitas, Entrega, Meus e Finalizados.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-filtro.png",
+   "titulo": "Filtre por número de WhatsApp",
+   "texto": "Veja só o Balcão ou só as Entregas, com um toque.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-busca.png",
+   "titulo": "Ache o cliente pelo nome",
+   "texto": "Digite o nome ou o telefone e a conversa aparece.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-barra.png",
+   "titulo": "Digite / e responda rápido",
+   "texto": "Os textos que a equipe repete o dia todo, prontos num atalho.",
+   "batidas": 14,
+   "legenda": "lateral",
+   "drop": true
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-ana-anexo.png",
+   "titulo": "Envie anexos na conversa",
+   "texto": "Mande arquivos sem sair do atendimento e sem pegar outro celular.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-transferir.png",
+   "titulo": "Passe para um colega",
+   "texto": "Escolha a pessoa ou a fila. O histórico vai junto.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-finalizados.png",
+   "titulo": "Resolveu? Finalize",
+   "texto": "A conversa sai da fila e vai para Finalizados.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Veja o atendimento por dentro",
+   "botao": "Pedir demonstração",
+   "contato": "oliveirasys.tech",
+   "batidas": 10,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "saida": "conteudo/2026-11-01/video2-atendimento-computador.mp4"
+}

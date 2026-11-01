@@ -1,0 +1,67 @@
+{
+ "formato": "reels",
+ "seed": 11,
+ "estilo": "escuro",
+ "musica": {
+  "estilo": "house"
+ },
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "texto": "Um celular para a farmácia inteira *não dá*.",
+   "etiqueta": "1/6 · VISÃO GERAL",
+   "batidas": 7
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/v-inbox-lista.png",
+   "titulo": "Todos os seus WhatsApps numa tela",
+   "texto": "Balcão, Entregas e filiais juntos. A resposta sai pelo mesmo número.",
+   "batidas": 14
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/v-ana-sug.png",
+   "titulo": "A IA responde ou sugere",
+   "texto": "Você escolhe: ela sugere e a equipe envia, ou ela mesma responde.",
+   "batidas": 14
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/v-receita-dados.png",
+   "titulo": "Receita por foto, lida pela IA",
+   "texto": "Medicamentos, posologia, médico e CRM organizados para conferir.",
+   "batidas": 14
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/v-receita-validar.png",
+   "titulo": "A IA não valida receita",
+   "texto": "Ela lê e alerta. Quem valida é o farmacêutico ou o administrador.",
+   "batidas": 14,
+   "drop": true
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/v-painel-kpis.png",
+   "titulo": "Você vê o dia da farmácia",
+   "texto": "Quem está esperando resposta, quem já está em atendimento e muito mais.",
+   "batidas": 14
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/v-celular-computador.png",
+   "titulo": "No celular e no computador",
+   "texto": "Abre no navegador ou instala como app no celular.",
+   "batidas": 14
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Veja o Talk Farma funcionando",
+   "botao": "Pedir demonstração",
+   "contato": "oliveirasys.tech",
+   "batidas": 10
+  }
+ ],
+ "saida": "conteudo/2026-11-01/video1-visao-geral-celular.mp4"
+}

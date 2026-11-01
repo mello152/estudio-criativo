@@ -1,0 +1,96 @@
+{
+ "formato": "paisagem",
+ "seed": 67,
+ "estilo": "escuro",
+ "musica": {
+  "estilo": "house"
+ },
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "texto": "Para começar, basta *ler um QR Code*.",
+   "etiqueta": "6/6 · COMO COMEÇAR",
+   "batidas": 7,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-qr.png",
+   "titulo": "Conecte o número lendo um QR Code",
+   "texto": "Abra o WhatsApp no celular, vá em Aparelhos conectados e aponte a câmera.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-numeros.png",
+   "titulo": "Precisa de mais números? Adicione",
+   "texto": "Entregas, filial, outro balcão. Cada um com seu nome na tela.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-add-numero.png",
+   "titulo": "O custo aparece antes de confirmar",
+   "texto": "Antes de adicionar um número extra, você vê a nova mensalidade.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-painel-cred.png",
+   "titulo": "Créditos de IA sob controle",
+   "texto": "Você acompanha o consumo e recebe aviso antes de acabar.",
+   "batidas": 14,
+   "legenda": "lateral",
+   "drop": true
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-celular-computador.png",
+   "titulo": "No celular e no computador",
+   "texto": "Funciona no navegador e instala como app, sem loja de aplicativos.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-escuro.png",
+   "titulo": "Tema claro ou escuro",
+   "texto": "Escolha o que fica melhor para a luz do seu balcão.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "passos",
+   "titulo": "Do pedido ao *primeiro atendimento*",
+   "passos": [
+    "Peça a demonstração",
+    "Escolha seu plano",
+    "Leia o QR Code",
+    "Comece a atender"
+   ],
+   "batidas": 12,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Peça sua demonstração",
+   "botao": "Pedir demonstração",
+   "contato": "oliveirasys.tech",
+   "batidas": 10,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "saida": "conteudo/2026-11-01/video6-como-comecar-computador.mp4"
+}

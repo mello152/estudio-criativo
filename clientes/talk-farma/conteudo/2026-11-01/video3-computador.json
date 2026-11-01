@@ -1,0 +1,81 @@
+{
+ "formato": "paisagem",
+ "seed": 37,
+ "estilo": "escuro",
+ "musica": {
+  "estilo": "house"
+ },
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "texto": "Você decide *quanto* a IA faz sozinha.",
+   "etiqueta": "3/6 · A IA",
+   "batidas": 7,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-modos.png",
+   "titulo": "Dois modos: Copiloto ou Automático",
+   "texto": "Você escolhe quanto a IA faz e pode mudar quando quiser.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-ana-sug.png",
+   "titulo": "Copiloto: a IA sugere a resposta",
+   "texto": "O atendente confere e envia em 1 clique. Nenhuma resposta da IA sai sem ele.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-lucas.png",
+   "titulo": "Automático: a IA responde o cliente",
+   "texto": "Quando precisa de alguém, ela chama a equipe para assumir.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-numero-modo.png",
+   "titulo": "Um modo para cada número",
+   "texto": "Copiloto no Balcão, Automático nas Entregas. Ou um só para tudo.",
+   "batidas": 14,
+   "legenda": "lateral",
+   "drop": true
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-horario.png",
+   "titulo": "Defina o horário de atendimento",
+   "texto": "Fora do horário a IA não responde. Você escolhe se atende aos domingos.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "imagem",
+   "imagem": "conteudo/2026-11-01/telas/h-mensagens.png",
+   "titulo": "Boas-vindas e aviso de ausência",
+   "texto": "Fora do horário o cliente é avisado, sem gastar crédito de IA.",
+   "batidas": 14,
+   "legenda": "lateral"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Veja os dois modos funcionando",
+   "botao": "Pedir demonstração",
+   "contato": "oliveirasys.tech",
+   "batidas": 10,
+   "camera": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "saida": "conteudo/2026-11-01/video3-ia-computador.mp4"
+}
