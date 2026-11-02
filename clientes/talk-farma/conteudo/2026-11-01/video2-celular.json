@@ -65,8 +65,7 @@
   {
    "tipo": "cta",
    "titulo": "Veja o atendimento por dentro",
-   "botao": "Pedir demonstração",
-   "contato": "oliveirasys.tech",
+   "contato": false,
    "batidas": 10
   }
  ],

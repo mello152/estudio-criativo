@@ -2,7 +2,7 @@
 import json, os
 AQUI = os.path.dirname(os.path.abspath(__file__))
 D = 'conteudo/2026-11-01'
-CTA = {"botao": "Pedir demonstração", "contato": "oliveirasys.tech"}
+CTA = {"contato": False}  # sem botao e sem contato por enquanto (pedido do cliente, 02/11/2026)
 V = [
  {"n": 1, "slug": "visao-geral", "seed": 11, "etiqueta": "1/6 · VISÃO GERAL",
   "gancho": "Um celular para a farmácia inteira *não dá*.",

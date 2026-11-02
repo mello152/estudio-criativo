@@ -76,8 +76,7 @@
   {
    "tipo": "cta",
    "titulo": "Veja o painel por dentro",
-   "botao": "Pedir demonstração",
-   "contato": "oliveirasys.tech",
+   "contato": false,
    "batidas": 10,
    "camera": [
     1.0,

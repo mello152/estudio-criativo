@@ -68,8 +68,7 @@
   {
    "tipo": "cta",
    "titulo": "Veja os dois modos funcionando",
-   "botao": "Pedir demonstração",
-   "contato": "oliveirasys.tech",
+   "contato": false,
    "batidas": 10,
    "camera": [
     1.0,

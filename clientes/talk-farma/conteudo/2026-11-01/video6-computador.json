@@ -83,8 +83,7 @@
   {
    "tipo": "cta",
    "titulo": "Peça sua demonstração",
-   "botao": "Pedir demonstração",
-   "contato": "oliveirasys.tech",
+   "contato": false,
    "batidas": 10,
    "camera": [
     1.0,

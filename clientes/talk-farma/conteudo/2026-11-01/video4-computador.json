@@ -83,8 +83,7 @@
   {
    "tipo": "cta",
    "titulo": "Veja uma receita sendo conferida",
-   "botao": "Pedir demonstração",
-   "contato": "oliveirasys.tech",
+   "contato": false,
    "batidas": 10,
    "camera": [
     1.0,

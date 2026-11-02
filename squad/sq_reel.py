@@ -914,7 +914,9 @@ def c_cta(c, img, t, dur):
         if s > 0.98:
             c.registrar((c.L, y, c.L + bw, y + bh), "botao")
         y += bh + 60 * c.u
-    contato = d.get("contato") or marca.get("contato") or marca.get("site") or marca.get("handle")
+    # "contato": false esconde a linha de contato (sem o campo, usa o contato/site da marca)
+    contato = None if d.get("contato") is False else \
+        (d.get("contato") or marca.get("contato") or marca.get("site") or marca.get("handle"))
     if contato:
         texto_anim(img, c, contato, (c.L, y, c.R - c.L, 200 * c.u), c.fm, 50 * c.u, t, inicio=1.0, modo="surge",
                    tam_min=26, rid="contato")

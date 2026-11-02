@@ -26,7 +26,7 @@
 | 5 | Gestão | Quantos clientes ficaram *sem resposta* hoje? | períodos · aguardando/em atendimento · finalizados e tempo médio · mensagens por hora IA x equipe · desempenho por atendente · contatos · papéis da equipe | 55,7 s |
 | 6 | Como começar | Para começar, basta *ler um QR Code*. | QR Code · mais números · custo antes de confirmar · créditos de IA · celular e computador · tema escuro · passos | 54,7 s |
 
-CTA em todos: **Pedir demonstração** · oliveirasys.tech. Textos completos de cada cena: `gerar_specs.py`.
+CTA em todos: só o título final (ex.: "Veja o Talk Farma funcionando"), **sem botão e sem contato por enquanto** (pedido do cliente em 02/11/2026). Textos completos de cada cena: `gerar_specs.py`.
 
 ## Arquivos
 - Vídeos: `video{1..6}-<assunto>-celular.mp4` e `video{1..6}-<assunto>-computador.mp4` (H.264, < 16 MB, ≈ -14 LUFS)
@@ -42,7 +42,7 @@ CTA em todos: **Pedir demonstração** · oliveirasys.tech. Textos completos de 
 - Avaliar em 7 dias. Próximo teste: o vídeo 4 (receitas) com gancho alternativo "E a receita controlada? A IA lê, *o farmacêutico valida*." e uma versão de 30 s do vídeo 1 para anúncio.
 
 ## Pendências e riscos
-- **[PRECISA DE DADO]** WhatsApp comercial (link wa.me) para o CTA e as legendas. Hoje o CTA leva a oliveirasys.tech.
+- Quando houver o WhatsApp comercial, dá para recolocar botão e contato no CTA (`gerar_specs.py`, variável `CTA`) e renderizar de novo.
 - **Vídeo 6: publicar só depois do primeiro teste com WhatsApp real** (o QR e a conexão ainda não foram testados com um número de verdade).
 - Valores em R$ aparecem **borrados** de propósito (preço oficial não definido). O QR e o telefone do número "Entregas" (gerado pelo simulador) também estão borrados.
 - Dados da tela são da farmácia de demonstração "Farmácia Vida" (fictícios). Para as telas, a receita de demonstração foi ajustada no banco local para Sertralina (lista C1) em receituário de controle especial, a sugestão da IA não fala de estoque e os tempos de atendimento ficaram plausíveis. O código do Talk Farma não foi alterado.
