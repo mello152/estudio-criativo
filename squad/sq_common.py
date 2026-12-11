@@ -70,12 +70,16 @@ def config():
         "ffmpeg": "ffmpeg",
         "ffprobe": "ffprobe",
         "workers": 2,
-        # gerador de imagem: "gemini" (API do Google AI Studio) ou "openai" (endpoint compativel, ex.: 9Router)
+        # gerador de imagem: "gemini", "openai" (endpoint compativel, ex.: 9Router) ou "cloudflare" (Flux)
         "provedor_imagem": None,
         "modelos_imagem_gemini": ["gemini-2.5-flash-image"],
         "modelos_imagem": ["gpt-image-1"],
+        "modelos_imagem_cloudflare": ["@cf/black-forest-labs/flux-1-schnell"],
+        "modelo_cinema": "gemini-3.5-flash-lite",
         "base_url": None,
         "api_key": None,
+        "cloudflare_account_id": None,
+        "cloudflare_api_token": None,
     }
     p = os.path.join(AQUI, "config.json")
     if os.path.exists(p):
@@ -87,8 +91,15 @@ def config():
     cfg["gemini_key"] = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or cfg.get("gemini_key")
     cfg["base_url"] = os.environ.get("IMAGEM_BASE_URL") or os.environ.get("NINEROUTER_URL") or cfg.get("base_url")
     cfg["api_key"] = os.environ.get("IMAGEM_API_KEY") or os.environ.get("NINEROUTER_KEY") or cfg.get("api_key")
+    cfg["cloudflare_account_id"] = os.environ.get("CLOUDFLARE_ACCOUNT_ID") or cfg.get("cloudflare_account_id")
+    cfg["cloudflare_api_token"] = os.environ.get("CLOUDFLARE_API_TOKEN") or cfg.get("cloudflare_api_token")
     if not cfg.get("provedor_imagem"):
-        cfg["provedor_imagem"] = "gemini" if cfg["gemini_key"] else ("openai" if cfg["base_url"] else None)
+        if cfg["gemini_key"]:
+            cfg["provedor_imagem"] = "gemini"
+        elif cfg["base_url"]:
+            cfg["provedor_imagem"] = "openai"
+        elif cfg["cloudflare_account_id"] and cfg["cloudflare_api_token"]:
+            cfg["provedor_imagem"] = "cloudflare"
     return cfg
 
 

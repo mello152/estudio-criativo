@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from sq_common import (FORMATOS, ajustar, contraste, cor_media, medir, texto_sobre, SEGURO, ErroSquad, abrir, caber, carregar_marca, circulo, cobrir, colar,
                        desenhar_texto, folha_contato, fonte, hex_rgb, misturar, mockup_celular,
                        mockup_navegador, paleta, ret_arredondado, sombra)
+from sq_luts import apply_lut_pil
 
 TIPOS = ("capa", "texto", "lista", "imagem", "celular", "navegador", "numero", "citacao", "cta", "tweet", "manchete",
          "comparativo", "checklist", "grade", "foto_texto", "pergunta")
@@ -837,6 +838,8 @@ def renderizar(spec, base_dir=".", saida=None):
         img = Image.new("RGBA", (W, H), p["fundo"] + (255,))
         RENDER[tipo](c, img, s)
         dicas += c.dicas
+        if spec.get("lut"):
+            img = apply_lut_pil(img, spec["lut"], spec.get("lut_forca", 0.72))
         nome = os.path.join(saida, f"{spec.get('prefixo', 'slide')}-{i + 1:02d}.png")
         img.convert("RGB").save(nome, optimize=True)
         arquivos.append(nome)

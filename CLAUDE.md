@@ -130,6 +130,7 @@ Quando o conteúdo for sobre um sistema, site ou app (inclusive cases do própri
 - Produto, chegada, ambiente → **fotos reais** (`foto_texto`, `grade`, reel `fotos`).
 - Prova → `numero` com fonte, `citacao` real, antes e depois real.
 - Conversa e venda direta → **story/status** com `pergunta` (enquete) e CTA para o WhatsApp.
+- Produção audiovisual IA / roteiro cinematográfico / storyboard / plano-sequência → comando `/cinema` (`squad/DIRECAO-CINEMA-IA.md`) + `lut` em `arte` e `reel`.
 
 Varie: não repita o mesmo formato visual (tipo de slide, `decoracao`, receita) dois dias seguidos.
 

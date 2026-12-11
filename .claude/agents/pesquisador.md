@@ -37,6 +37,7 @@ Prefira fontes primárias (blogs oficiais do Instagram/Meta, TikTok, YouTube; pe
 - Por que segura: a estrutura (promessa → entrega → recompensa).
 - Por que gera envio ou salvamento.
 - Como a nossa marca faria **com as próprias provas e a própria voz**. Nunca proponha copiar texto, arte ou ideia de outro perfil.
+- Para produções audiovisuais com IA (`squad/DIRECAO-CINEMA-IA.md`): mapeie também **enquadramento/lente, iluminação, ritmo de corte e estética (LUT)** das referências para o `@diretor-de-arte`.
 
 # Regras
 

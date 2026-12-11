@@ -104,7 +104,30 @@ def _openai(prompt, formato, modelo, cfg, refs):
     raise ErroSquad("o modelo nao devolveu imagem (talvez recusou o prompt). Reescreva o prompt e tente de novo.")
 
 
-def gerar(p, base_dir="."):
+# ---------------------------------------------------------------- Cloudflare Workers AI (Flux)
+
+def _cloudflare(prompt, formato, modelo, cfg):
+    acc = cfg.get("cloudflare_account_id")
+    tok = cfg.get("cloudflare_api_token")
+    if not (acc and tok):
+        raise ErroSquad("falta CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN")
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{modelo}"
+    w_s, h_s = TAMANHO_API[formato].split("x")
+    corpo = {"prompt": prompt, "width": int(w_s), "height": int(h_s), "num_steps": 6}
+    tipo, dados = _post(url, {"Authorization": f"Bearer {tok}"}, corpo)
+    if tipo.startswith("image/"):
+        return dados
+    j = json.loads(dados.decode("utf-8"))
+    if not j.get("success", True):
+        raise ErroSquad(f"Cloudflare: {j.get('errors')}")
+    res = j.get("result") or {}
+    if res.get("image"):
+        return base64.b64decode(res["image"])
+    raise ErroSquad("Cloudflare Flux nao devolveu imagem.")
+
+
+def _gerar_unico(p, base_dir="."):
+    from sq_luts import apply_lut_pil
     prompt = (p.get("prompt") or "").strip()
     if not prompt:
         raise ErroSquad("informe 'prompt'")
@@ -117,9 +140,10 @@ def gerar(p, base_dir="."):
         raise ErroSquad("falta GEMINI_API_KEY (crie em aistudio.google.com e coloque no arquivo .env do estudio)")
     if provedor == "openai" and not (cfg.get("base_url") and cfg.get("api_key")):
         raise ErroSquad("falta IMAGEM_BASE_URL e IMAGEM_API_KEY no .env do estudio")
+    if provedor == "cloudflare" and not (cfg.get("cloudflare_account_id") and cfg.get("cloudflare_api_token")):
+        raise ErroSquad("falta CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN no .env do estudio")
     if not provedor:
-        raise ErroSquad("nenhum gerador de imagem configurado. Coloque GEMINI_API_KEY no arquivo .env do estudio "
-                        "(veja LEIA-ME). Sem isso, use fotos reais e os layouts do comando 'arte'.")
+        raise ErroSquad("nenhum gerador de imagem configurado. Coloque GEMINI_API_KEY ou CLOUDFLARE_* no .env do estudio.")
 
     refs = []
     for r in ([p["base"]] if p.get("base") else []) + list(p.get("referencias") or []):
@@ -135,23 +159,38 @@ def gerar(p, base_dir="."):
         saida = os.path.join(base_dir, saida)
     os.makedirs(os.path.dirname(saida), exist_ok=True)
 
+    tentativas = []
     if p.get("modelo"):
-        modelos = [p["modelo"]]
+        tentativas.append((provedor, p["modelo"]))
     elif provedor == "gemini":
-        modelos = list(cfg.get("modelos_imagem_gemini") or [])
+        for m in cfg.get("modelos_imagem_gemini") or []:
+            tentativas.append(("gemini", m))
+        if cfg.get("cloudflare_account_id") and cfg.get("cloudflare_api_token") and not p.get("sem_fallback"):
+            for m in cfg.get("modelos_imagem_cloudflare") or []:
+                tentativas.append(("cloudflare", m))
+    elif provedor == "cloudflare":
+        for m in cfg.get("modelos_imagem_cloudflare") or []:
+            tentativas.append(("cloudflare", m))
     else:
-        modelos = list(cfg.get("modelos_imagem") or [])
+        for m in cfg.get("modelos_imagem") or []:
+            tentativas.append(("openai", m))
+
     erros = []
-    for modelo in modelos:
+    for prov_atual, modelo in tentativas:
         try:
-            if provedor == "gemini":
+            if prov_atual == "gemini":
                 bruto = _gemini(prompt, formato, modelo, cfg["gemini_key"], refs)
+            elif prov_atual == "cloudflare":
+                bruto = _cloudflare(prompt, formato, modelo, cfg)
             else:
                 bruto = _openai(prompt, formato, modelo, cfg, refs)
             im = Image.open(io.BytesIO(bruto)).convert("RGB")
             W, H = FORMATOS[formato]
-            cobrir(im.convert("RGBA"), W, H).convert("RGB").save(saida, optimize=True)
-            return {"ok": True, "arquivo": saida, "provedor": provedor, "modelo": modelo, "formato": formato,
+            final = cobrir(im.convert("RGBA"), W, H).convert("RGB")
+            if p.get("lut"):
+                final = apply_lut_pil(final, p["lut"], p.get("lut_forca", 0.72)).convert("RGB")
+            final.save(saida, optimize=True)
+            return {"ok": True, "arquivo": saida, "provedor": prov_atual, "modelo": modelo, "formato": formato,
                     "tamanho": f"{W}x{H}",
                     "lembrete": "Imagem gerada serve para fundo, ilustracao ou conceito. Nao use para representar o "
                                 "produto real do cliente."}
@@ -160,9 +199,30 @@ def gerar(p, base_dir="."):
                 msg = e.read().decode("utf-8")[:400]
             except Exception:
                 msg = str(e)
-            erros.append(f"{modelo}: HTTP {e.code} {msg}")
+            erros.append(f"{prov_atual}/{modelo}: HTTP {e.code} {msg}")
         except ErroSquad as e:
-            erros.append(f"{modelo}: {e}")
+            erros.append(f"{prov_atual}/{modelo}: {e}")
         except Exception as e:
-            erros.append(f"{modelo}: {type(e).__name__}: {e}")
+            erros.append(f"{prov_atual}/{modelo}: {type(e).__name__}: {e}")
     raise ErroSquad("nenhum modelo de imagem funcionou -> " + " | ".join(erros))
+
+
+def gerar(p, base_dir="."):
+    lote = p.get("lote")
+    if isinstance(lote, list) and lote:
+        from concurrent.futures import ThreadPoolExecutor
+        itens = []
+        for idx, item in enumerate(lote, 1):
+            spec_item = dict(item) if isinstance(item, dict) else {"prompt": str(item)}
+            for k in ("formato", "provedor", "base", "referencias", "lut", "lut_forca", "sem_fallback"):
+                if k in p and k not in spec_item:
+                    spec_item[k] = p[k]
+            if not spec_item.get("saida") and p.get("pasta_saida"):
+                spec_item["saida"] = os.path.join(p["pasta_saida"], f"painel-{idx:02d}.png")
+            itens.append(spec_item)
+        workers = min(4, len(itens))
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            resultados = list(ex.map(lambda sp: _gerar_unico(sp, base_dir), itens))
+        return {"ok": True, "total": len(resultados), "arquivos": [r["arquivo"] for r in resultados],
+                "itens": resultados}
+    return _gerar_unico(p, base_dir)

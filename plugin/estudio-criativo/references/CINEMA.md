@@ -7,6 +7,8 @@ Guia para reel "premium" (produto de destaque, lançamento, carro). Vale para o 
 | Recurso | Como pedir | Quando usar |
 |---|---|---|
 | Acabamento de cor, vinheta e grão | `"acabamento": "cinema"` (ou `"filme"`, `"noturno"`) | todo reel de produto; `noturno` para carro escuro/noite |
+| Color grading LUT 3D (`.cube`) | `"lut": "cinema_quente"` (ou `filme_35mm`, `noturno_neon`, `editorial_luxo`, `fresh_natural`, `varejo_vibrante`, `golden_hour`, `pb_cinema`) | em `reel` (FFmpeg `lut3d`) e `arte` (Pillow 3D LUT + `"lut_forca"`) |
+| Direção IA 8 blocos & Storyboards | comando `cinema` (`squad/DIRECAO-CINEMA-IA.md`) | prompts Veo/Seedance/Kling, 10 painéis, Start & End Frame |
 | Barras de cinema na abertura | vêm com o acabamento (2 s); `{"estilo": "cinema", "barras_s": 0}` desliga | abertura de reel premium |
 | Trilha com intro, subida, drop e respiro | `"musica": {"estilo": "cinematico"}` ou outro estilo | sempre; o drop coincide com a cena `drop` |
 | Braam + impacto no drop | automático no estilo `cinematico` | revelação do produto |

@@ -51,7 +51,8 @@ A squad tem um motor que renderiza artes e reels a partir de um spec JSON (forma
 - **Foto com texto** (`foto_texto`): `estilo_texto` (`caixa`, `contorno`, `sombra`) e `posicao` (`topo`, `centro`, `base`; use o `texto_cabe_em` do `fotos`).
 - **Story/Status de interação**: slide `pergunta` com o sticker indicado (enquete, caixa de perguntas, quiz, link); o motor devolve a área onde colocar o sticker.
 - **Reels**: indique a receita (`vitrine_site`, `lancamento_app`, `catalogo`, `numeros`, `passo_a_passo`, `produto`, `fotos`, `frase_impacto`, `intro_logo`) ou a lista de cenas, qual é o **drop** e a duração (15 a 30 s). Siga o `GUIA-MOTION-GRAPHICS.md`: conceito em uma frase, roteiro em batidas, transição por elemento e nada de crossfade.
-- **Estilo**: diga se o fundo deve ser `escuro`, `claro` ou `marca`, e se alguma cena precisa de transição específica (`inundacao`, `empurrao`, `linha`).
+- **Estilo**: diga se o fundo deve ser `escuro`, `claro` ou `marca`, qual `.cube` LUT aplicar (`"lut"`: `cinema_quente`, `filme_35mm`, `noturno_neon`, `editorial_luxo`, `fresh_natural`, `varejo_vibrante`, `golden_hour`, `pb_cinema`), e se alguma cena precisa de transição específica (`inundacao`, `empurrao`, `linha`).
+- **Direção de Cinema / IA (`${CLAUDE_PLUGIN_ROOT}/references/DIRECAO-CINEMA-IA.md`)**: ao dirigir cenas para Veo 3, Seedance 2.0, Kling ou Flux, estruture o prompt em 8 blocos (câmera, lente, abertura, iluminação, movimento, sujeito, ação, áudio ambiente) ou use um dos 4 modos do comando `cinema` (`cinema_shot`, `storyboard_10` alternando planos, `seedance_json` por timestamps, `kling_sequencia` Start & End Frame).
 - **Variação**: proponha algo diferente dos últimos conteúdos (receita, cenas, estilo). O `seed` muda transições, decoração, câmera e trilha.
 
 Quando o pedido mostrar um site ou sistema, prefira capturas reais (celular e computador) às imagens geradas.

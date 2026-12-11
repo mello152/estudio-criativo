@@ -283,11 +283,18 @@ Se algum falhar: **remende, não reescreva**. Ajuste só a cena citada (texto ma
 
 `{"prompt": "...", "formato": "story", "referencias": ["entrada/referencias/estilo.jpg"]}` → PNG no tamanho exato. Para fundos, texturas, ilustrações e conceitos. Nunca para "fotografar" o produto real do cliente.
 
-- Provedor: Gemini (chave `GEMINI_API_KEY` no `.env`; modelo padrão `gemini-2.5-flash-image`, troque em `squad/config.json` → `modelos_imagem_gemini`) ou endpoint compatível com OpenAI (`IMAGEM_BASE_URL` + `IMAGEM_API_KEY`).
+- Provedores: `gemini` (`GEMINI_API_KEY`, fallback automático para Cloudflare se sem billing), `cloudflare` (`CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`, `@cf/black-forest-labs/flux-1-schnell`) ou endpoint compatível com OpenAI (`IMAGEM_BASE_URL` + `IMAGEM_API_KEY`).
+- `lote`: lista de prompts ou dicts (`pasta_saida` opcional) para gerar painéis em paralelo mantendo `referencias` fixas.
+- `lut` / `lut_forca`: aplica color grading 3D `.cube` diretamente no resultado (`cinema_quente`, `filme_35mm`, `noturno_neon`, `editorial_luxo`, `fresh_natural`, `varejo_vibrante`, `golden_hour`, `pb_cinema`) — também aceito nos comandos `arte` e `reel`.
 - `referencias`: imagens que guiam estilo, paleta ou composição. `base`: imagem a editar (ex.: trocar o fundo de uma foto **sem alterar o produto**).
 - Sem chave configurada o comando avisa; o resto do motor funciona normalmente.
 
 Bom prompt (em inglês): assunto + estilo + luz + enquadramento + paleta da marca + "no text, no logos, no people". Exemplo: `"Abstract background for a social media post, soft orange (#FF6B35) and dark navy gradient, subtle geometric shapes, clean empty space in the center for text, no text, no logos"`.
+
+## cinema — direção cinematográfica, 8 blocos e storyboards
+
+Consulte `squad/DIRECAO-CINEMA-IA.md`. Gera JSON + Markdown prontos em `conteudo/AAAA-MM-DD/`:
+- `{"ideia": "...", "modo": "cinema_shot|storyboard_10|seedance_json|kling_sequencia", "camera": "ARRI ALEXA 35", "lente": "35mm Cinema", "iluminacao": "Golden Hour", "movimento": "Dolly In"}` (use `{"opcoes": true}` para listar todas as opções e `"somente_local": true` para estruturar offline sem chamar LLM).
 
 ## vivo — carrossel vivo (cada slide um MP4 em loop)
 
@@ -321,8 +328,8 @@ Usa o SDK `google-genai` e a `GEMINI_API_KEY` do `.env`. Campo `acao`:
 | `musica` | trilha instrumental (Lyria), salva em `marca/musicas/` | `estilo`, `bpm`, `duracao`, `drop_s`, `cenas`, `humor`, `imagens`, `prompt` | `lyria-3-clip-preview` (30 s); `lyria-3.5` para música longa |
 | `biblioteca` | lista as músicas já geradas, das menos usadas para as mais usadas | `pasta` | — |
 | `voz` | locução em PT-BR para o reel ou status | `texto`, `estilo`, `voz` (Kore, Puck…), `saida` | `gemini-3.8-flash-tts` |
-| `video` | **fundo/ambiente** 9:16 para reel (nunca o produto; o comando recusa prompt com marca, placa ou modelo) | `prompt`, `negativo`, `resolucao`, `saida` | `veo-3.1-lite-generate-preview` (pago) |
-| `analisar` | 2ª opinião com nota por tela (`modo: "critica"`) ou decupagem de reel de referência (`modo: "decupar"`) | `arquivos` (PNG/MP4), `texto`, `saida` | `gemini-4-argon` |
+| `video` | **fundo/ambiente** 9:16 para reel (nunca o produto; aceita `start_frame` opcional para animar a partir de uma imagem) | `prompt`, `start_frame`, `negativo`, `resolucao`, `saida` | `veo-3.1-lite-generate-preview` (pago) |
+| `analisar` | 2ª opinião com nota por tela (`modo: "critica"`) ou decupagem de reel de referência (`modo: "decupar"`) | `arquivos` (PNG/MP4), `texto`, `saida` | `gemini-3.5-flash-lite` |
 
 Troque o modelo no spec (`modelo`) ou no `.env` (`GEMINI_MODELO_MUSICA`, `GEMINI_MODELO_VOZ`, `GEMINI_MODELO_VIDEO`, `GEMINI_MODELO_TEXTO`). Tudo do Gemini é rascunho ou 2ª opinião: a nota final e a aprovação continuam com o crítico do Claude. Áudio e vídeo gerados levam marca d'água SynthID.
 

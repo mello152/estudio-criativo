@@ -27,7 +27,7 @@ PADRAO = {
     "musica": "lyria-3-clip-preview",
     "voz": "gemini-3.8-flash-tts",
     "video": "veo-3.1-lite-generate-preview",
-    "texto": "gemini-4-argon",
+    "texto": "gemini-3.5-flash-lite",
 }
 
 DESCRICAO_ESTILO = {  # como pedir cada estilo ao Lyria (em ingles, como recomenda o guia de prompt)
@@ -213,10 +213,18 @@ def video(p, base_dir="."):
     from google.genai import types
     cliente = _cliente()
     neg = p.get("negativo", "text, captions, subtitles, logos, watermark, license plates, people faces close-up")
-    op = cliente.models.generate_videos(
-        model=_modelo("video", p), prompt=prompt,
-        config=types.GenerateVideosConfig(aspect_ratio=p.get("proporcao", "9:16"), resolution=p.get("resolucao", "720p"),
-                                          negative_prompt=neg))
+    img_ref = None
+    if p.get("start_frame") or p.get("imagem"):
+        cam_img = _caminho(base_dir, p.get("start_frame") or p.get("imagem"))
+        if os.path.exists(cam_img):
+            img_ref = types.Image.from_file(location=cam_img)
+    kwargs = {"model": _modelo("video", p), "prompt": prompt,
+              "config": types.GenerateVideosConfig(aspect_ratio=p.get("proporcao", "9:16"),
+                                                   resolution=p.get("resolucao", "720p"),
+                                                   negative_prompt=neg)}
+    if img_ref is not None:
+        kwargs["image"] = img_ref
+    op = cliente.models.generate_videos(**kwargs)
     limite = time.time() + float(p.get("timeout_s", 600))
     while not op.done:
         if time.time() > limite:

@@ -35,13 +35,14 @@ python squad/squad.py <comando> --dir clientes/<cliente> --spec clientes/<client
 | `fotos` | nota das fotos da marca, capa, onde cabe texto, `rascunhos.json`; com `"referencia": true`, paleta e folha das referências |
 | `capturar` | capturas reais de um site (celular e computador) e cores do site |
 | `repo` | dados de um repositório do GitHub ou de uma pasta de projeto |
-| `imagem` | imagem gerada por IA (fundo, textura, ilustração, conceito); aceita `referencias` de estilo |
-| `arte` | carrossel, post, story e status (16 tipos de slide) |
+| `imagem` | imagem gerada por IA (fundo, textura, ilustração, conceito); aceita `referencias`, fallback `cloudflare` Flux e `lote` paralelo |
+| `arte` | carrossel, post, story e status (16 tipos de slide); aceita `lut` (.cube) |
 | `pacote` | os mesmos slides em vários formatos de uma vez |
-| `reel` | vídeo 9:16 com motion graphics e trilha; `quadros` para prévia rápida; `musica` escolhe estilo e fonte (sintetizada, Lyria ou arquivo) |
+| `reel` | vídeo 9:16 com motion graphics, `lut` (.cube) e trilha; `quadros` para prévia rápida; `musica` escolhe estilo e fonte |
+| `cinema` | gera direção cinematográfica 8 blocos, `storyboard_10`, `seedance_json` ou `kling_sequencia` (`DIRECAO-CINEMA-IA.md`) |
 | `trilha` | só o áudio, para ouvir o estilo antes do reel |
 | `vivo` | carrossel vivo (MP4 por slide, loop sem emenda, música contínua); regras em `squad/CARROSSEL-VIVO.md` |
-| `gemini` | `musica` (Lyria), `voz` (locução), `video` (fundo pelo Veo, nunca o produto), `analisar` (2ª opinião ou decupagem de referência) |
+| `gemini` | `musica` (Lyria), `voz` (locução), `video` (fundo pelo Veo c/ `start_frame` opcional), `analisar` (2ª opinião ou decupagem) |
 | `contato` | folha de contato de um vídeo ou de uma pasta |
 | `historico` | o que já foi publicado (para variar) e registro do que foi aprovado |
 | `diagnostico` | o que está instalado e o que falta |

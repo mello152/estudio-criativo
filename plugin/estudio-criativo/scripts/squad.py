@@ -40,7 +40,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("comando", choices=["estado", "clientes", "novo_cliente", "imagem", "capturar", "repo", "arte",
                                         "pacote", "fotos", "reel", "contato", "historico", "diagnostico",
-                                        "trilha", "gemini", "vivo", "copy", "ritmo", "miniatura"])
+                                        "trilha", "gemini", "vivo", "copy", "ritmo", "miniatura", "cinema"])
     ap.add_argument("--params", help="parametros em JSON")
     ap.add_argument("--spec", help="arquivo JSON com os parametros")
     ap.add_argument("--dir", default=".", help="pasta do projeto (padrao: atual)")
@@ -108,6 +108,9 @@ def main():
         elif args.comando == "gemini":
             from sq_gemini import gemini
             emitir(gemini(p, base))
+        elif args.comando == "cinema":
+            from sq_cinema import cinema_cmd
+            emitir(cinema_cmd(p, base))
         elif args.comando == "diagnostico":
             from sq_diag import diagnostico
             emitir(diagnostico())

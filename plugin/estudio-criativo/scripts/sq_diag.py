@@ -36,6 +36,11 @@ def diagnostico():
     except Exception:
         r["google-genai"] = "opcional (pip install google-genai) - Lyria, voz, Veo e analise pelo Gemini"
     r["gemini_api"] = "chave ok" if cfg.get("gemini_key") else "sem GEMINI_API_KEY (trilha sintetizada continua funcionando)"
+    r["cloudflare_api"] = "chave ok" if (cfg.get("cloudflare_account_id") and cfg.get("cloudflare_api_token")) else "opcional (CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN para Flux gratis)"
+    from sq_luts import LUTS_DISPONIVEIS
+    luts_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "luts")
+    luts_ok = [n for n in LUTS_DISPONIVEIS if os.path.isfile(os.path.join(luts_dir, f"{n}.cube"))]
+    r["luts"] = f"{len(luts_ok)}/{len(LUTS_DISPONIVEIS)} ok"
     r["git"] = shutil.which("git") or "FALTA (so precisa para ler repositorios)"
     essenciais = ("PIL", "numpy")
     r["ok"] = all(r[k] == "ok" for k in essenciais)

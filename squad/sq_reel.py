@@ -21,6 +21,7 @@ from sq_common import (FORMATOS, SEGURO, ErroSquad, abrir, ajustar, bin_ffmpeg, 
                        carregar_marca, circulo, cobrir, colar, config, contraste, cor_media, folha_contato,
                        fonte, mascara_arredondada, misturar, paleta, ret_arredondado, sombra, texto_sobre,
                        tokens)
+from sq_luts import ffmpeg_lut_vf
 
 # ---------------------------------------------------------------- easings e molas (secao 5.3 do guia)
 
@@ -1087,19 +1088,29 @@ ACABAMENTOS = {
 }
 
 
-def _acabamento(saida, tipo, seed, crf, preset):
-    """Pos-processo leve no MP4. Barras de cinema (2.39:1) so na abertura, fora da area de texto."""
-    if isinstance(tipo, dict):
-        nome, barras = tipo.get("estilo", "cinema"), float(tipo.get("barras_s", 0))
-    else:
-        nome, barras = tipo, 2.0
-    if nome not in ACABAMENTOS:
-        raise ErroSquad(f"acabamento invalido: {nome}. Use: {', '.join(ACABAMENTOS)}")
-    vf = ACABAMENTOS[nome].format(seed=int(seed) % 9999 + 1)
-    if barras > 0:  # barras entram fechando e somem: efeito de abertura de filme
-        h = "ih*0.07"
-        vf += (f",drawbox=x=0:y=0:w=iw:h={h}:color=black:t=fill:enable='lt(t,{barras})',"
-               f"drawbox=x=0:y=ih-{h}:w=iw:h={h}:color=black:t=fill:enable='lt(t,{barras})'")
+def _acabamento(saida, tipo, seed, crf, preset, lut=None):
+    """Pos-processo leve no MP4: estilo opcional, barras de cinema (2.39:1) e LUT 3D."""
+    vf_partes = []
+    if tipo:
+        if isinstance(tipo, dict):
+            nome, barras = tipo.get("estilo", "cinema"), float(tipo.get("barras_s", 0))
+        else:
+            nome, barras = tipo, 2.0
+        if nome not in ACABAMENTOS:
+            raise ErroSquad(f"acabamento invalido: {nome}. Use: {', '.join(ACABAMENTOS)}")
+        vf_partes.append(ACABAMENTOS[nome].format(seed=int(seed) % 9999 + 1))
+        if barras > 0:  # barras entram fechando e somem: efeito de abertura de filme
+            h = "ih*0.07"
+            vf_partes.append(
+                f"drawbox=x=0:y=0:w=iw:h={h}:color=black:t=fill:enable='lt(t,{barras})',"
+                f"drawbox=x=0:y=ih-{h}:w=iw:h={h}:color=black:t=fill:enable='lt(t,{barras})'"
+            )
+    lut_vf = ffmpeg_lut_vf(lut) if lut else None
+    if lut_vf:
+        vf_partes.append(lut_vf)
+    if not vf_partes:
+        return
+    vf = ",".join(vf_partes)
     tmp = saida.replace(".mp4", ".acab.mp4")
     subprocess.run([bin_ffmpeg(), "-y", "-loglevel", "error", "-i", saida, "-vf", vf, "-c:v", "libx264", "-crf", str(crf),
                     "-preset", preset, "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp], check=True)
@@ -1264,8 +1275,8 @@ def renderizar_reel(spec, base_dir="."):
         proc.wait()
     if proc.returncode != 0:
         raise ErroSquad("ffmpeg falhou ao gerar o video")
-    if spec.get("acabamento"):
-        _acabamento(saida, spec["acabamento"], reel.seed, crf, spec.get("preset", "medium"))
+    if spec.get("acabamento") or (spec.get("lut") and spec.get("lut") != "nenhum"):
+        _acabamento(saida, spec.get("acabamento"), reel.seed, crf, spec.get("preset", "medium"), lut=spec.get("lut"))
 
     # ------------------------------------------------ portoes automaticos (secao 8 do guia)
     portoes = {}
