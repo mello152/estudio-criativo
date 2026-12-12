@@ -189,7 +189,7 @@ def _extrair_json(texto):
 
 
 def _gemini_texto(prompt_sistema, prompt_usuario, base_dir="."):
-    cfg = config(base_dir)
+    cfg = config()
     chave = (cfg.get("gemini_key") or os.environ.get("GEMINI_API_KEY") or "").strip()
     if not chave:
         raise RuntimeError("GEMINI_API_KEY não configurada.")
