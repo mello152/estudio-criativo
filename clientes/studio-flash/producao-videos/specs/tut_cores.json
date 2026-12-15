@@ -1,0 +1,80 @@
+{
+ "name": "studioflash_tutorial-cores-e-criacoes_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "acustico",
+ "seed": 16,
+ "drop": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "TUTORIAL · CORES E HISTÓRICO",
+   "lines": [
+    "Sua *marca*",
+    "em toda arte"
+   ],
+   "say": "Sua marca em toda arte.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "cores",
+    "m0": "empresas",
+    "o0": 0,
+    "m1": "salvar",
+    "o1": 0
+   },
+   "say": "Em Gerenciar empresas, cadastre o logo, o WhatsApp e o endereço. As cores da loja entram em todas as artes.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Logo e *cores*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "cores",
+    "m0": "historico",
+    "o0": 0,
+    "m1": "igual",
+    "o1": 0
+   },
+   "say": "Em Minhas criações fica tudo o que você fez: baixe de novo quando quiser.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Minhas *criações*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "cores",
+    "m0": "igual",
+    "o0": 0,
+    "m1": "fim",
+    "o1": 0
+   },
+   "say": "Gostou? Toque em Fazer outro igual e troque só o produto.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Fazer outro *igual*"
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu acesso",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.2
+  }
+ ]
+}

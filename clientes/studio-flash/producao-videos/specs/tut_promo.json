@@ -1,0 +1,112 @@
+{
+ "name": "studioflash_tutorial-promocao_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "pop",
+ "seed": 11,
+ "drop": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "TUTORIAL · PROMOÇÃO DO DIA",
+   "lines": [
+    "Promoção",
+    "*em 4 formatos*"
+   ],
+   "say": "Promoção do dia em quatro formatos, de uma vez.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "padaria",
+    "m0": "passo1",
+    "o0": 0,
+    "m1": "passo2",
+    "o1": 0
+   },
+   "say": "Escolha destaque de um produto, escreva o preço e solte a foto.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 1 · PEDIDO E FOTOS",
+   "title": "Produto e *preço*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "padaria",
+    "m0": "passo2",
+    "o0": 0,
+    "m1": "passo3",
+    "o1": 0
+   },
+   "say": "Escolha um dos doze layouts. Aqui, o modelo De e Por.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 2 · LAYOUT",
+   "title": "Escolha o *layout*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "padaria",
+    "m0": "passo3",
+    "o0": 0,
+    "m1": "passo4",
+    "o1": 0
+   },
+   "say": "Escolha o estilo. As cores da sua loja entram sozinhas.",
+   "dur": 3,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 3 · ESTILO",
+   "title": "Escolha o *estilo*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "padaria",
+    "m0": "passo4",
+    "o0": 0,
+    "m1": "pronto",
+    "o1": 0
+   },
+   "say": "Marque status, post, quadrado e banner e toque em Gerar Promoção do Dia.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 4 · FORMATO E GERAR",
+   "title": "Marque e *gere*",
+   "cap": "Status, post, quadrado e banner: *Gerar*"
+  },
+  {
+   "type": "grid",
+   "title": "*4 artes* prontas",
+   "tsize": 80,
+   "cols": 2,
+   "stag": 0.2,
+   "items": "PROMO_OUTS",
+   "say": "Pronto: quatro artes, em segundos.",
+   "dur": 4
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu acesso",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.2
+  }
+ ]
+}

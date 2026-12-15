@@ -1,0 +1,112 @@
+{
+ "name": "studioflash_tutorial-carrossel_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "funk",
+ "seed": 12,
+ "drop": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "TUTORIAL · CARROSSEL",
+   "lines": [
+    "Carrossel",
+    "*com preço*",
+    "em cada foto"
+   ],
+   "say": "Carrossel com preço em cada produto.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "carousel",
+    "m0": "passo1",
+    "o0": 0,
+    "m1": "passo2",
+    "o1": 0
+   },
+   "say": "Escreva o tema, os preços e o WhatsApp, e solte as fotos dos produtos.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 1 · TEMA E FOTOS",
+   "title": "Tema e *fotos*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "carousel",
+    "m0": "passo2",
+    "o0": 0,
+    "m1": "passo4",
+    "o1": 0
+   },
+   "say": "Escolha um dos nove modelos e o estilo.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 2 E 3 · MODELO E ESTILO",
+   "title": "Modelo e *estilo*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "carousel",
+    "m0": "passo4",
+    "o0": 0,
+    "m1": "pronto",
+    "o1": 0
+   },
+   "say": "Quatro por cinco ou quadrado, quatro, seis ou oito slides. Toque em Gerar Carrossel.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 4 · FORMATO E GERAR",
+   "title": "Formato e *slides*",
+   "cap": "4:5 ou 1:1 · 4, 6 ou 8 slides · *Gerar*"
+  },
+  {
+   "type": "grid",
+   "title": "Slides *prontos*",
+   "tsize": 80,
+   "cols": 3,
+   "stag": 0.15,
+   "items": "CAR_OUTS",
+   "say": "Cada produto com foto e etiqueta de preço. O último slide chama no WhatsApp.",
+   "dur": 5
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "carousel",
+    "m0": "pronto",
+    "o0": 0,
+    "m1": "fim",
+    "o1": 0
+   },
+   "say": "Baixe tudo em um arquivo ZIP e poste.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Baixe em *ZIP*"
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu acesso",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.2
+  }
+ ]
+}

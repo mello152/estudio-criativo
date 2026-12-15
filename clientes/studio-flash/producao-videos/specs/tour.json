@@ -1,0 +1,702 @@
+{
+ "name": "studioflash_tudo-que-faz_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "house",
+ "seed": 61,
+ "drop": 4.5,
+ "capw": 7,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "STUDIO FLASH",
+   "lines": [
+    "Tudo que sua loja",
+    "precisa para",
+    "*anunciar*"
+   ],
+   "size": 120,
+   "say": "Tudo o que a sua loja precisa para anunciar, num lugar só.",
+   "nocap": true,
+   "dur": 3.6
+  },
+  {
+   "type": "badges",
+   "bg": "dark",
+   "items": [
+    "Reels e Vídeos",
+    "Promoção do Dia",
+    "Carrossel e Posts",
+    "Encarte",
+    "Placas e Etiquetas"
+   ],
+   "size": 62,
+   "stag": 0.3,
+   "say": "Reels, promoção do dia, carrossel, encarte, e placas de preço.",
+   "nocap": true,
+   "dur": 4
+  },
+  {
+   "type": "grid",
+   "cols": 3,
+   "stag": 0.07,
+   "title": "*23 modelos* animados",
+   "tsize": 80,
+   "items": [
+    {
+     "clip": {
+      "src": "pv/modelo_chuva_3d_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Chuva de Produtos 3D"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_classico_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Clássico"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_colagem_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Colagem"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_contador_particulas_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Contador de Partículas"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_degrade_vivo_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Degradê Vivo"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_editorial_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Editorial"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_esteira_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Esteira de Ofertas"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_flash_impacto_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Flash Impacto"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_foto_destaque_9x16.mp4",
+      "from": 1,
+      "to": 7,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Foto em Destaque"
+    }
+   ],
+   "say": "São vinte e três modelos animados de reel, de quinze ou trinta segundos.",
+   "dur": 5,
+   "16x9": {
+    "cols": 5,
+    "items": [
+     {
+      "clip": {
+       "src": "pv/modelo_chuva_3d_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Chuva de Produtos 3D"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_classico_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Clássico"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_colagem_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Colagem"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_contador_particulas_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Contador de Partículas"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_degrade_vivo_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Degradê Vivo"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_editorial_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Editorial"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_esteira_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Esteira de Ofertas"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_flash_impacto_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Flash Impacto"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_foto_destaque_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Foto em Destaque"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_impacto_tipografico_9x16.mp4",
+       "from": 1,
+       "to": 7,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Impacto Tipográfico"
+     }
+    ]
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 3,
+   "stag": 0.07,
+   "title": "Com *locutor* e legenda",
+   "tsize": 80,
+   "items": [
+    {
+     "clip": {
+      "src": "pv/modelo_impacto_tipografico_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Impacto Tipográfico"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_interface_narra_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Interface Narra"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_lineup_ofertas_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Lineup de Ofertas"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_monte_cesta_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Monte sua Cesta"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_numero_gigante_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Número Gigante"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_pedido_celular_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Pedido no Celular"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_pixel_festivo_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Pixel Festivo"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_promo_32_batidas_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Promoção do Dia em 32 batidas"
+    },
+    {
+     "clip": {
+      "src": "pv/modelo_risca_troca_9x16.mp4",
+      "from": 3,
+      "to": 9,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Risca e Troca"
+    }
+   ],
+   "say": "Com treze vozes de locutor, legenda na tela e trilha.",
+   "dur": 4.6,
+   "16x9": {
+    "cols": 5,
+    "items": [
+     {
+      "clip": {
+       "src": "pv/modelo_interface_narra_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Interface Narra"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_lineup_ofertas_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Lineup de Ofertas"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_monte_cesta_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Monte sua Cesta"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_numero_gigante_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Número Gigante"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_pedido_celular_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Pedido no Celular"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_pixel_festivo_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Pixel Festivo"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_promo_32_batidas_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Promoção do Dia em 32 batidas"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_risca_troca_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Risca e Troca"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_selo_retro_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Selo Retrô"
+     },
+     {
+      "clip": {
+       "src": "pv/modelo_tipografia_viral_9x16.mp4",
+       "from": 3,
+       "to": 9,
+       "fit": false,
+       "speed": 1
+      },
+      "label": "Tipografia Viral"
+     }
+    ]
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 4,
+   "stag": 0.05,
+   "ar": 0.5625,
+   "title": "*12 layouts* de promoção",
+   "tsize": 80,
+   "items": [
+    {
+     "img": "pv/promo_layout_classico_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_vitrine_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_preco_gigante_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_explosao_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_etiqueta_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_revista_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_polaroid_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_moldura_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_cupom_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_minimalista_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_de_por_status.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/promo_layout_fita_status.jpg",
+     "fit": "contain"
+    }
+   ],
+   "say": "Doze layouts de promoção.",
+   "dur": 3,
+   "16x9": {
+    "cols": 6
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 3,
+   "stag": 0.06,
+   "ar": 0.8,
+   "title": "*9 modelos* de carrossel",
+   "tsize": 80,
+   "items": [
+    {
+     "img": "pv/carrossel_layout_classico_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_foto_cheia_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_lateral_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_nota_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_manchete_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_numero_gigante_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_conversa_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_checklist_1.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/carrossel_layout_minimalista_1.jpg",
+     "fit": "contain"
+    }
+   ],
+   "say": "Nove modelos de carrossel.",
+   "dur": 3,
+   "16x9": {
+    "cols": 5
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 4,
+   "stag": 0.05,
+   "ar": 0.707,
+   "title": "*13 layouts* de encarte",
+   "tsize": 80,
+   "items": [
+    {
+     "img": "pv/encarte_layout_destaque_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_grade_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_duplo_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_mosaico_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_lista_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_faixas_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_cartaz_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_tabloide_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_xadrez_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_prateleira_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_selos_a4.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "pv/encarte_layout_colunas_a4.jpg",
+     "fit": "contain"
+    }
+   ],
+   "say": "Treze layouts de encarte, em A4 para imprimir.",
+   "dur": 3.2,
+   "16x9": {
+    "cols": 6
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 1,
+   "title": "Placas e *etiquetas*",
+   "tsize": 80,
+   "items": "PLA_OUTS",
+   "say": "Placas de preço e etiquetas de gôndola em folha A4.",
+   "dur": 3.4
+  },
+  {
+   "type": "grid",
+   "cols": 3,
+   "stag": 0.06,
+   "title": "*13 estilos* visuais",
+   "tsize": 80,
+   "items": "STYLES9",
+   "say": "Treze estilos visuais, e as cores e o logo da sua loja em tudo.",
+   "dur": 4.6,
+   "16x9": {
+    "cols": 5
+   }
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "texto",
+    "m0": "corrigir",
+    "m1": "fim"
+   },
+   "title": "Texto com *IA*",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "O botão Sugerir escreve o texto, ou corrige o português.",
+   "dur": 4
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "cores",
+    "m0": "historico",
+    "m1": "fim"
+   },
+   "title": "Minhas *criações*",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "Tudo fica em Minhas criações, para baixar de novo ou fazer outro igual.",
+   "dur": 4.4
+  },
+  {
+   "type": "badges",
+   "bg": "yel",
+   "items": [
+    "Equipe na mesma conta",
+    "Várias empresas",
+    "Deu erro? Os tokens voltam"
+   ],
+   "size": 64,
+   "say": "Sua equipe na mesma conta, várias empresas, e se der erro, os tokens voltam.",
+   "nocap": true,
+   "dur": 4.6
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu *acesso*",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.4
+  }
+ ]
+}

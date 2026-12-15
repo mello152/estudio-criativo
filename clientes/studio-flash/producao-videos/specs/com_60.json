@@ -1,0 +1,178 @@
+{
+ "name": "studioflash_comercial-ramos_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "pop",
+ "seed": 41,
+ "drop": 5,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "dark",
+   "lines": [
+    "Mercado,",
+    "*farmácia*,",
+    "padaria..."
+   ],
+   "size": 150,
+   "sub": "cada ramo tem o seu jeito de vender",
+   "say": "Mercado, farmácia, padaria. Cada ramo tem o seu jeito de vender.",
+   "nocap": true,
+   "dur": 4
+  },
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "HISTÓRIA 1",
+   "lines": [
+    "*Supermercado*"
+   ],
+   "size": 120,
+   "say": "Supermercado.",
+   "nocap": true,
+   "dur": 1.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "encarte",
+    "m0": "fotos",
+    "m1": "dados"
+   },
+   "title": "Encarte *da semana*",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "Fotos dos produtos viram o encarte da semana.",
+   "dur": 4
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "title": "PDF para imprimir + *Status*",
+   "tsize": 76,
+   "items": "ENC_OUTS",
+   "say": "Em PDF para imprimir e no status do WhatsApp.",
+   "dur": 3.6,
+   "tr": "flash"
+  },
+  {
+   "type": "grid",
+   "cols": 1,
+   "title": "Placas de *gôndola*",
+   "tsize": 84,
+   "items": "PLA_OUTS",
+   "say": "E as placas de gôndola saem na mesma hora.",
+   "dur": 3.4,
+   "tr": "flash"
+  },
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "HISTÓRIA 2",
+   "lines": [
+    "*Farmácia*"
+   ],
+   "size": 120,
+   "say": "Farmácia.",
+   "nocap": true,
+   "dur": 1.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "src": "pv/modelo_farmacia_vitrine_9x16.mp4",
+    "from": 0,
+    "to": 9,
+    "fit": false,
+    "speed": 1
+   },
+   "title": "Vitrine de *farmácia*",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "ar": 0.5625,
+   "say": "Reel de farmácia com locutor e legenda.",
+   "dur": 4.5
+  },
+  {
+   "type": "badges",
+   "bg": "dark",
+   "items": [
+    "Se persistirem os sintomas,<br>o médico deverá ser consultado."
+   ],
+   "size": 54,
+   "title": "Aviso legal *automático*",
+   "say": "E o aviso legal entra sozinho.",
+   "dur": 3.6
+  },
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "HISTÓRIA 3",
+   "lines": [
+    "*Padaria*"
+   ],
+   "size": 120,
+   "say": "Padaria.",
+   "nocap": true,
+   "dur": 1.6
+  },
+  {
+   "type": "grid",
+   "title": "Promoção *no status*",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "ar": 0.5625,
+   "say": "A promoção do dia fica pronta para o status, antes do café da manhã.",
+   "dur": 4.6,
+   "cols": 1,
+   "items": [
+    {
+     "img": "OUT:padaria_status",
+     "fit": "contain",
+     "label": "Status do WhatsApp"
+    }
+   ]
+  },
+  {
+   "type": "tags",
+   "bg": "dark",
+   "title": "*30 ramos* com tom e regras próprias",
+   "tsize": 70,
+   "items": "NICHOS",
+   "rows": 6,
+   "y0": 0.27,
+   "gap": 140,
+   "say": "São trinta ramos de negócio, cada um com tom e regras próprias.",
+   "dur": 4.8,
+   "capinv": true,
+   "size": 25,
+   "stag": 0.1
+  },
+  {
+   "type": "grid",
+   "cols": 3,
+   "stag": 0.08,
+   "title": "*13 estilos* visuais",
+   "tsize": 80,
+   "items": "STYLES9",
+   "say": "Treze estilos visuais com as cores da sua loja.",
+   "dur": 4,
+   "16x9": {
+    "cols": 5
+   }
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu *acesso*",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.4
+  }
+ ]
+}

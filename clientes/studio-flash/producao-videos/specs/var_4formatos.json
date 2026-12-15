@@ -1,0 +1,7 @@
+{"name":"studioflash_anuncio-4-formatos_{dur}_{fmt}","voz":"Puck","musica":"house","seed":5,"drop":2.2,
+"scenes":[
+ {"type":"hook","bg":"yel","kicker":"PROMOÇÃO DO DIA","lines":["4 formatos.","*1 clique.*"],"size":170,"say":"Quatro formatos. Um clique.","nocap":true,"dur":2.2},
+ {"type":"grid","title":"Status · Post · *Quadrado* · Banner","tsize":70,"cols":2,"stag":0.22,"items":[{"img":"pv/promo_cartaz_gritado_status.jpg","label":"Status 9:16","fit":"contain"},{"img":"pv/promo_cartaz_gritado_post.jpg","label":"Post 4:5","fit":"contain"},{"img":"pv/promo_cartaz_gritado_quadrado.jpg","label":"Quadrado 1:1","fit":"contain"},{"img":"pv/promo_cartaz_gritado_banner.jpg","label":"Banner","fit":"contain"}],
+  "say":"Sua promoção sai em *status, post, quadrado e banner*, tudo de uma vez.","dur":4,"16x9":{"cols":4}},
+ {"type":"cta","bg":"dark","tagline":"Sua loja anunciando *todo dia*","say":"Studio Flash. Sua loja anunciando todo dia.","nocap":true,"dur":2.6}
+]}

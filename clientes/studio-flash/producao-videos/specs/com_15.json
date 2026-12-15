@@ -1,0 +1,91 @@
+{
+ "name": "studioflash_comercial_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "house",
+ "seed": 21,
+ "drop": 2.0,
+ "scenes": [
+  {
+   "type": "full",
+   "clip": {
+    "src": "fotos_real/cafe.jpg"
+   },
+   "title": "Tirou a *foto*?",
+   "tsize": 120,
+   "titleY": 0.08,
+   "inset": 150,
+   "fit": "contain",
+   "say": "Tirou a foto?",
+   "nocap": true,
+   "dur": 1.8,
+   "tr": "flash",
+   "bg": "yel"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "fotos",
+    "m1": "passo2"
+   },
+   "title": "O Studio Flash faz *o resto*",
+   "tsize": 80,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "O Studio Flash faz o resto.",
+   "dur": 3,
+   "tr": "flash"
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "stag": 0.35,
+   "kind": "stamp",
+   "title": "Em *segundos*",
+   "tsize": 100,
+   "items": [
+    {
+     "clip": {
+      "src": "out_reel.mp4",
+      "from": 4.6,
+      "to": 10.6,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "Vídeo"
+    },
+    {
+     "img": "OUT:promo_status",
+     "label": "Promoção",
+     "fit": "contain"
+    },
+    {
+     "img": "OUT:encarte_a4",
+     "label": "Encarte",
+     "fit": "contain"
+    },
+    {
+     "img": "OUT:placas_png",
+     "label": "Placa de preço",
+     "fit": "contain"
+    }
+   ],
+   "say": "Vídeo, promoção, encarte e placa de preço. Em segundos.",
+   "cap": "*Vídeo*, *promoção*, *encarte* e *placa de preço*",
+   "dur": 5.6,
+   "tr": "flash",
+   "16x9": {
+    "cols": 4
+   }
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Sua loja anunciando *todo dia*",
+   "say": "Studio Flash. Sua loja anunciando todo dia.",
+   "nocap": true,
+   "dur": 3.4
+  }
+ ]
+}

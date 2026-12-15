@@ -1,0 +1,54 @@
+{
+ "name": "studioflash_anuncio-placa_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "acustico",
+ "seed": 52,
+ "drop": 1.8,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "lines": [
+    "Placa de preço",
+    "*pronta para imprimir*"
+   ],
+   "size": 130,
+   "say": "Placa de preço pronta para imprimir.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "placas",
+    "m0": "produtos",
+    "len": 12
+   },
+   "title": "Nome e *preço*",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "Digite nome e preço.",
+   "dur": 2.6
+  },
+  {
+   "type": "grid",
+   "cols": 1,
+   "title": "Folha *A4*",
+   "tsize": 90,
+   "items": "PLA_OUTS",
+   "say": "A folha A4 sai pronta para a gôndola.",
+   "dur": 3,
+   "tr": "flash"
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Sua loja anunciando *todo dia*",
+   "say": "Studio Flash. Sua loja anunciando todo dia.",
+   "nocap": true,
+   "dur": 3.4
+  }
+ ]
+}

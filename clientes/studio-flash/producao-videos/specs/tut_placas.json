@@ -1,0 +1,111 @@
+{
+ "name": "studioflash_tutorial-placas_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "house",
+ "seed": 14,
+ "drop": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "TUTORIAL · PLACAS E ETIQUETAS",
+   "lines": [
+    "Placa de preço",
+    "*pronta para imprimir*"
+   ],
+   "say": "Placa de preço pronta para imprimir.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "placas",
+    "m0": "modelo",
+    "o0": 0,
+    "m1": "produtos",
+    "o1": 0
+   },
+   "say": "Escolha o modelo e a grade: quatro placas por folha A4.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "1 · MODELO E GRADE",
+   "title": "Modelo e *grade*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "placas",
+    "m0": "produtos",
+    "o0": 0,
+    "m1": "previa",
+    "o1": 0
+   },
+   "say": "Adicione nome, preço, preço antigo, validade e a condição, como leve três pague dois.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "2 · PRODUTOS",
+   "title": "Nome, preço, *validade*",
+   "cap": "Nome, preço, de/por, validade e *Leve 3 pague 2*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "placas",
+    "m0": "previa",
+    "o0": 0,
+    "m1": "salvar",
+    "o1": 0
+   },
+   "say": "Toque em Gerar Placas e Etiquetas. Depois, em Gerar PDF em Alta Resolução ou Imprimir Direto.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "3 · GERAR",
+   "title": "PDF em *alta*",
+   "cap": "*Gerar PDF em Alta Resolução* ou *Imprimir Direto*"
+  },
+  {
+   "type": "grid",
+   "title": "Folha *A4*",
+   "tsize": 80,
+   "cols": 1,
+   "items": "PLA_OUTS",
+   "say": "Folha A4 pronta para a gôndola.",
+   "dur": 3.5
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "placas",
+    "m0": "salvar",
+    "o0": 0,
+    "m1": "fim",
+    "o1": 0
+   },
+   "say": "Salvar padrão guarda suas escolhas para a próxima vez.",
+   "dur": 3,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "*Salvar padrão*"
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu acesso",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.2
+  }
+ ]
+}

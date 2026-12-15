@@ -1,0 +1,80 @@
+{
+ "name": "studioflash_tutorial-texto-ia_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "pop",
+ "seed": 15,
+ "drop": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "TUTORIAL · TEXTO COM IA",
+   "lines": [
+    "Sem ideia?",
+    "*Sugerir*"
+   ],
+   "say": "Sem ideia para o texto? Toque em Sugerir.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "texto",
+    "m0": "vazio",
+    "o0": 0,
+    "m1": "erro",
+    "o1": 0
+   },
+   "say": "Campo vazio: a IA sugere o texto.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Campo vazio: *sugere*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "texto",
+    "m0": "erro",
+    "o0": 0,
+    "m1": "corrigir",
+    "o1": 0
+   },
+   "say": "Escreveu com erro?",
+   "dur": 2.5,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Escreveu *errado*?"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "texto",
+    "m0": "corrigir",
+    "o0": 0,
+    "m1": "fim",
+    "o1": 0
+   },
+   "say": "O mesmo botão corrige o português, sem mudar preço, nome ou telefone.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Mesmo botão: *corrige*"
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu acesso",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.2
+  }
+ ]
+}

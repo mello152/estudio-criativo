@@ -1,0 +1,170 @@
+{
+ "name": "studioflash_redes-sociais_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "pop",
+ "seed": 71,
+ "drop": 3,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "dark",
+   "kicker": "COMO COMPARTILHAR",
+   "lines": [
+    "Do Studio Flash",
+    "para *todas*",
+    "as redes"
+   ],
+   "size": 128,
+   "say": "Do Studio Flash para todas as redes.",
+   "nocap": true,
+   "dur": 3
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "stag": 0.2,
+   "title": "Um vídeo, *4 formatos*",
+   "tsize": 80,
+   "items": [
+    {
+     "clip": {
+      "src": "pv/estilo_cartaz_gritado_9x16.mp4",
+      "from": 1,
+      "to": 6,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "9:16 Reels · TikTok",
+     "fit": "contain"
+    },
+    {
+     "clip": {
+      "src": "pv/estilo_cartaz_gritado_4x5.mp4",
+      "from": 1,
+      "to": 6,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "4:5 Feed",
+     "fit": "contain"
+    },
+    {
+     "clip": {
+      "src": "pv/estilo_cartaz_gritado_1x1.mp4",
+      "from": 1,
+      "to": 6,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "1:1 Quadrado",
+     "fit": "contain"
+    },
+    {
+     "clip": {
+      "src": "pv/estilo_cartaz_gritado_16x9.mp4",
+      "from": 1,
+      "to": 6,
+      "fit": false,
+      "speed": 1
+     },
+     "label": "16:9 YouTube · TV",
+     "fit": "contain"
+    }
+   ],
+   "say": "O vídeo sai no formato de cada rede: Reels e TikTok, feed, quadrado ou horizontal.",
+   "dur": 5.4,
+   "16x9": {
+    "cols": 4
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "stag": 0.2,
+   "title": "Status, post e *banner*",
+   "tsize": 80,
+   "items": "PROMO_OUTS",
+   "say": "A promoção sai pronta para o status do WhatsApp, o post e o banner.",
+   "dur": 4.4,
+   "tr": "flash",
+   "16x9": {
+    "cols": 4
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 3,
+   "stag": 0.1,
+   "title": "Carrossel em *ZIP*",
+   "tsize": 84,
+   "items": "CAR_OUTS",
+   "say": "O carrossel vem num ZIP, na ordem certa para postar.",
+   "dur": 3.6,
+   "tr": "flash",
+   "16x9": {
+    "cols": 6
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "title": "PDF para *imprimir*",
+   "tsize": 84,
+   "items": [
+    {
+     "img": "OUT:encarte_a4",
+     "label": "Encarte A4",
+     "fit": "contain"
+    },
+    {
+     "img": "OUT:placas_png",
+     "label": "Placas A4",
+     "fit": "contain"
+    }
+   ],
+   "say": "Encarte e placas em PDF, para imprimir na loja.",
+   "dur": 3.6,
+   "tr": "flash"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "pronto",
+    "m1": "fim",
+    "o0": 6
+   },
+   "title": "*Download* ou *Compartilhar*",
+   "tsize": 80,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "No celular, toque em Download ou Compartilhar. A legenda do post já vem pronta: toque em Copiar, cole e poste.",
+   "dur": 6
+  },
+  {
+   "type": "badges",
+   "bg": "yel",
+   "items": [
+    "Instagram",
+    "TikTok",
+    "Status do WhatsApp",
+    "Facebook",
+    "YouTube"
+   ],
+   "size": 62,
+   "stag": 0.25,
+   "say": "Instagram, TikTok, WhatsApp, Facebook e YouTube. Você posta onde quiser.",
+   "nocap": true,
+   "dur": 3.6
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu *acesso*",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.4
+  }
+ ]
+}

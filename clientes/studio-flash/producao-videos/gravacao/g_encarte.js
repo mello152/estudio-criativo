@@ -1,0 +1,21 @@
+const {start}=require('./rec');const {outs,waitNew,upload,save,selOpt,dump}=require('./common');
+(async()=>{const R=await start('encarte');const p=R.p;p.on('dialog',d=>d.accept());
+await R.go('https://studioflash.oliveirasys.tech/');await R.rec();await R.wait(1000);
+R.mark('aba');await R.tap('#tab-btn-encarte');await R.wait(800);
+R.mark('fotos');await R.select('#encarte-niche','Supermercado & Varejo');
+await upload(R,['fotos_real/cafe.jpg','fotos_real/arroz.jpg','fotos_real/sabao.jpg','fotos_real/leite.jpg'],'encarte-photos');
+R.mark('ler');await R.tap('#btn-encarte-ler');const tl=Date.now();
+await p.waitForFunction(()=>[...document.querySelectorAll('input[placeholder="Nome do produto"]')].filter(i=>i.value.length>2).length>=4,null,{timeout:120000}).catch(()=>console.log('names not read'));
+console.log('ler secs',(Date.now()-tl)/1000);await R.wait(1000);
+R.mark('tabela');const P=[['18,90','24,90','Leve 3 pague 2'],['24,90','',''],['9,99','12,49',''],['4,79','','Limite 6 por cliente']];
+const pr=p.locator('input[placeholder="0,00"]');const de=p.locator('input[placeholder="—"]');const cd=p.locator('input[placeholder="ex.: 2º pacote"]');
+for(let i=0;i<4;i++){await R.type(pr.nth(i),P[i][0],45);if(P[i][1])await R.type(de.nth(i),P[i][1],45);if(P[i][2])await R.type(cd.nth(i),P[i][2],25);}
+await p.screenshot({path:'dbg_e1.png',fullPage:true});
+R.mark('dados');await R.type('#encarte-titulo','Ofertas da Semana');await R.tap(p.locator('button:visible',{hasText:'7 dias'}).first());
+R.mark('layout');await selOpt(R,'#encarte-layout','Tabloide');
+await selOpt(R,'#encarte-formato','A4');
+const before=await outs(p);R.mark('gerar');const tg=Date.now();await R.tap('#btn-encarte-gerar');
+const n=await waitNew(p,before);console.log('gen secs',(Date.now()-tg)/1000);R.mark('pronto');save('encarte',n);
+await R.show(p.locator('[src*="/outputs/"]:visible').first());await R.wait(3000);await p.mouse.wheel(0,600);await R.wait(2500);await p.mouse.wheel(0,600);await R.wait(2000);
+R.mark('status');await selOpt(R,'#encarte-formato','Status');const b2=await outs(p);await R.tap('#btn-encarte-gerar');const n2=await waitNew(p,b2);save('encarte_status',n2);
+await R.show(p.locator('[src*="/outputs/"]:visible').last());await R.wait(3000);R.mark('fim');await p.screenshot({path:'dbg_e5.png',fullPage:true});await R.stop();})().catch(e=>{console.error(e.message);process.exit(1)});

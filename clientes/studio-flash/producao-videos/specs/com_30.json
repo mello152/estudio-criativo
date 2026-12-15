@@ -1,0 +1,167 @@
+{
+ "name": "studioflash_comercial_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "funk",
+ "seed": 31,
+ "drop": 7.5,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "dark",
+   "lines": [
+    "Sua loja ainda",
+    "*espera o designer*",
+    "para postar oferta?"
+   ],
+   "size": 118,
+   "say": "Sua loja ainda espera o designer para postar oferta?",
+   "nocap": true,
+   "dur": 3.2
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "stag": 0.12,
+   "title": "Fotos no celular. *Zero posts.*",
+   "tsize": 76,
+   "items": [
+    {
+     "img": "fotos_real/cafe.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "fotos_real/arroz.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "fotos_real/sabao.jpg",
+     "fit": "contain"
+    },
+    {
+     "img": "fotos_real/leite.jpg",
+     "fit": "contain"
+    }
+   ],
+   "say": "O celular cheio de fotos de produto, e nenhum post pronto.",
+   "dur": 3.6,
+   "16x9": {
+    "cols": 4
+   }
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "encarte",
+    "m0": "ler",
+    "m1": "dados"
+   },
+   "title": "A IA *lê* as fotos",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "Mande as fotos e os preços. A IA lê tudo e monta a arte.",
+   "dur": 4.5,
+   "tr": "flash"
+  },
+  {
+   "type": "full",
+   "clip": {
+    "src": "out_reel.mp4",
+    "from": 4.6,
+    "to": 10.6,
+    "fit": false,
+    "speed": 1
+   },
+   "tsize": 84,
+   "titleY": 0.06,
+   "inset": 0,
+   "say": "",
+   "dur": 6,
+   "tr": "flash",
+   "fit": "cover",
+   "clipaudio": true,
+   "nocap": true,
+   "16x9": {
+    "fit": "contain",
+    "bg": "yel"
+   },
+   "1x1": {
+    "fit": "contain",
+    "bg": "yel"
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "stag": 0.15,
+   "title": "Promoção em *4 formatos*",
+   "tsize": 80,
+   "items": "PROMO_OUTS",
+   "say": "Promoção em quatro formatos ao mesmo tempo.",
+   "dur": 2.8,
+   "tr": "flash",
+   "16x9": {
+    "cols": 4
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 3,
+   "stag": 0.1,
+   "kind": "right",
+   "title": "Carrossel *pronto*",
+   "tsize": 84,
+   "items": "CAR_OUTS",
+   "say": "Carrossel pronto para deslizar.",
+   "dur": 2.3,
+   "tr": "flash",
+   "16x9": {
+    "cols": 6
+   }
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "stag": 0.2,
+   "title": "Encarte e *placas*",
+   "tsize": 84,
+   "items": [
+    {
+     "img": "OUT:encarte_a4",
+     "label": "Encarte A4 · PDF",
+     "fit": "contain"
+    },
+    {
+     "img": "OUT:placas_png",
+     "label": "Placas para imprimir",
+     "fit": "contain"
+    }
+   ],
+   "say": "Encarte em PDF e folha de placas para imprimir.",
+   "dur": 3,
+   "tr": "flash"
+  },
+  {
+   "type": "badges",
+   "bg": "dark",
+   "items": [
+    "30 ramos de negócio",
+    "13 estilos",
+    "Cores e logo da sua loja"
+   ],
+   "size": 66,
+   "say": "Trinta ramos, treze estilos, com as cores e o logo da sua loja.",
+   "nocap": true,
+   "dur": 3.4
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu *acesso*",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.4
+  }
+ ]
+}

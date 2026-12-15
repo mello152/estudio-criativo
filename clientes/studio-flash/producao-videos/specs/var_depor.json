@@ -1,0 +1,58 @@
+{
+ "name": "studioflash_anuncio-de-por_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "funk",
+ "seed": 51,
+ "drop": 1.8,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "lines": [
+    "De *R$ 24,90*",
+    "por *R$ 18,90*"
+   ],
+   "size": 140,
+   "sub": "o reel sai pronto, com locutor",
+   "say": "De vinte e quatro e noventa por dezoito e noventa.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "gerar",
+    "m1": "pronto"
+   },
+   "title": "Toque em *Gerar*",
+   "tsize": 84,
+   "titleY": 0.11,
+   "ph": 0.6,
+   "py": 0.25,
+   "say": "Toque em gerar e o reel sai pronto, com locutor.",
+   "dur": 3
+  },
+  {
+   "type": "full",
+   "clip": {
+    "src": "out_reel.mp4",
+    "from": 3,
+    "to": 8,
+    "fit": false,
+    "speed": 1
+   },
+   "nocap": true,
+   "dur": 4.2,
+   "tr": "flash"
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Sua loja anunciando *todo dia*",
+   "say": "Studio Flash. Sua loja anunciando todo dia.",
+   "nocap": true,
+   "dur": 3.4
+  }
+ ]
+}

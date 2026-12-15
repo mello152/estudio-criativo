@@ -1,0 +1,172 @@
+{
+ "name": "studioflash_tutorial-reels_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "house",
+ "seed": 10,
+ "drop": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "TUTORIAL · REELS E VÍDEOS",
+   "lines": [
+    "Reel com",
+    "*locutor*",
+    "em 5 passos"
+   ],
+   "say": "Como fazer um reel com locutor em cinco passos.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "passo1",
+    "o0": 0,
+    "m1": "fotos",
+    "o1": 0
+   },
+   "say": "Escolha o ramo e escreva o pedido: café de vinte e quatro e noventa por dezoito e noventa reais.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 1 · PEDIDO E FOTOS",
+   "title": "Escreva o *pedido*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "fotos",
+    "o0": 0,
+    "m1": "passo2",
+    "o1": 0
+   },
+   "say": "Solte a foto e toque em Entender as fotos e sugerir o texto. A IA lê o produto, o preço e sugere o texto.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 1 · PEDIDO E FOTOS",
+   "title": "Solte a *foto*",
+   "cap": "Toque em *Entender as fotos e sugerir o texto*: a IA lê o produto e o preço"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "passo2",
+    "o0": 0,
+    "m1": "passo3",
+    "o1": 0
+   },
+   "say": "Escolha um dos vinte e três modelos animados.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 2 · MODELO",
+   "title": "Escolha o *modelo*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "passo3",
+    "o0": 0,
+    "m1": "passo4",
+    "o1": 0
+   },
+   "say": "Escolha a voz do locutor, toque em Ouvir e escolha a legenda.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 3 · VOZ E LEGENDA",
+   "title": "*Ouça* a voz",
+   "cap": "Escolha a voz e toque em *Ouvir*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "passo4",
+    "o0": 0,
+    "m1": "gerar",
+    "o1": 0
+   },
+   "say": "Escolha o estilo, o formato nove por dezesseis e toque em Gerar Reel com IA Agora.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "PASSO 4 E 5 · ESTILO E FORMATO",
+   "title": "Estilo e *formato*",
+   "cap": "Estilo, formato *9:16* e *Gerar Reel com IA Agora*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "gerar",
+    "o0": 0,
+    "m1": "pronto",
+    "o1": 0
+   },
+   "say": "O sistema escreve, narra, anima e entrega o vídeo pronto.",
+   "dur": 4,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "GERANDO",
+   "title": "A IA *monta* tudo"
+  },
+  {
+   "type": "full",
+   "clip": {
+    "src": "out_reel.mp4",
+    "from": 0,
+    "to": 12,
+    "fit": false,
+    "speed": 1
+   },
+   "dur": 12,
+   "nocap": true,
+   "inset": 0
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "reels",
+    "m0": "pronto",
+    "o0": 8,
+    "m1": "fim",
+    "o1": 0
+   },
+   "say": "Toque em Download ou toque em Compartilhar. A legenda do post já vem pronta.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "title": "Baixe e *compartilhe*",
+   "cap": "*Download* ou *Compartilhar*, com legenda pronta"
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu acesso",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.2
+  }
+ ]
+}

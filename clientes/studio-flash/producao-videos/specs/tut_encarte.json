@@ -1,0 +1,111 @@
+{
+ "name": "studioflash_tutorial-encarte_{dur}_{fmt}",
+ "voz": "Puck",
+ "musica": "acustico",
+ "seed": 13,
+ "drop": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "yel",
+   "kicker": "TUTORIAL · ENCARTE",
+   "lines": [
+    "Encarte",
+    "*a partir das fotos*"
+   ],
+   "say": "Encarte da semana a partir das fotos.",
+   "nocap": true,
+   "dur": 2.6
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "encarte",
+    "m0": "fotos",
+    "o0": 0,
+    "m1": "ler",
+    "o1": 0
+   },
+   "say": "Envie as fotos dos produtos.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "1 · FOTOS",
+   "title": "Envie as *fotos*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "encarte",
+    "m0": "ler",
+    "o0": 0,
+    "m1": "dados",
+    "o1": 0
+   },
+   "say": "Toque em Ler produtos das fotos. A IA preenche nome e preço; você confere a tabela.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "2 · LER PRODUTOS",
+   "title": "A IA *lê* as fotos",
+   "cap": "*Ler produtos das fotos*: confira nome e preço"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "encarte",
+    "m0": "dados",
+    "o0": 0,
+    "m1": "gerar",
+    "o1": 0
+   },
+   "say": "Escolha o título, a validade, um dos treze layouts e o formato A4 para imprimir.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "3 · LAYOUT E FORMATO",
+   "title": "Layout e *formato*"
+  },
+  {
+   "type": "phone",
+   "clip": {
+    "rec": "encarte",
+    "m0": "gerar",
+    "o0": 0,
+    "m1": "status",
+    "o1": 0
+   },
+   "say": "Toque em Gerar Encarte, PDF mais imagens. Sai o PDF para imprimir e as imagens.",
+   "dur": 0,
+   "ph": 0.6,
+   "py": 0.255,
+   "tsize": 80,
+   "titleY": 0.115,
+   "step": "4 · GERAR",
+   "title": "PDF e *imagens*"
+  },
+  {
+   "type": "grid",
+   "title": "A4, Feed, *Status*",
+   "tsize": 80,
+   "cols": 2,
+   "items": "ENC_OUTS",
+   "say": "O mesmo encarte em A4, feed, status e quadrado.",
+   "dur": 4
+  },
+  {
+   "type": "cta",
+   "bg": "dark",
+   "tagline": "Peça seu acesso",
+   "say": "Studio Flash. Peça seu acesso.",
+   "nocap": true,
+   "dur": 3.2
+  }
+ ]
+}
