@@ -34,17 +34,23 @@
    "dur": 3
   },
   {
-   "type": "full",
+   "type": "phone",
+   "title": "O vídeo *pronto* no celular",
+   "tsize": 84,
    "clip": {
     "src": "out_reel.mp4",
-    "from": 3,
-    "to": 8,
+    "from": 0,
+    "to": 5,
     "fit": false,
     "speed": 1
    },
+   "say": "",
    "nocap": true,
-   "dur": 4.2,
-   "tr": "flash"
+   "clipaudio": true,
+   "dur": 5,
+   "tr": "flash",
+   "bg": "yel",
+   "screenfit": 1
   },
   {
    "type": "cta",

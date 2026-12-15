@@ -65,31 +65,23 @@
    "tr": "flash"
   },
   {
-   "type": "full",
+   "type": "phone",
+   "title": "O vídeo *pronto* no celular",
+   "tsize": 84,
    "clip": {
     "src": "out_reel.mp4",
-    "from": 4.6,
-    "to": 10.6,
+    "from": 3,
+    "to": 11,
     "fit": false,
     "speed": 1
    },
-   "tsize": 84,
-   "titleY": 0.06,
-   "inset": 0,
    "say": "",
-   "dur": 6,
-   "tr": "flash",
-   "fit": "cover",
-   "clipaudio": true,
    "nocap": true,
-   "16x9": {
-    "fit": "contain",
-    "bg": "yel"
-   },
-   "1x1": {
-    "fit": "contain",
-    "bg": "yel"
-   }
+   "clipaudio": true,
+   "dur": 8,
+   "tr": "flash",
+   "bg": "yel",
+   "screenfit": 1
   },
   {
    "type": "grid",
