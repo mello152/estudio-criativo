@@ -39,8 +39,8 @@
    "tsize": 84,
    "clip": {
     "src": "out_reel.mp4",
-    "from": 0,
-    "to": 5,
+    "from": 4.6,
+    "to": 9.6,
     "fit": false,
     "speed": 1
    },
